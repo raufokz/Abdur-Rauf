@@ -11,6 +11,28 @@
   var qsa = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ---- Lightweight pointer tilt for the portfolio hero (no WebGL dependency) ---- */
+  var heroStage = qs('[data-hero-stage]');
+  if (heroStage && !reduced && window.matchMedia('(pointer: fine)').matches) {
+    var heroFrame = 0;
+    heroStage.addEventListener('pointermove', function (event) {
+      if (heroFrame) cancelAnimationFrame(heroFrame);
+      heroFrame = requestAnimationFrame(function () {
+        var rect = heroStage.getBoundingClientRect();
+        var x = (event.clientX - rect.left) / rect.width - 0.5;
+        var y = (event.clientY - rect.top) / rect.height - 0.5;
+        heroStage.style.setProperty('--hero-tilt-x', (-y * 5).toFixed(2) + 'deg');
+        heroStage.style.setProperty('--hero-tilt-y', (x * 6).toFixed(2) + 'deg');
+      });
+    }, { passive: true });
+    heroStage.addEventListener('pointerleave', function () {
+      if (heroFrame) cancelAnimationFrame(heroFrame);
+      heroFrame = 0;
+      heroStage.style.setProperty('--hero-tilt-x', '0deg');
+      heroStage.style.setProperty('--hero-tilt-y', '0deg');
+    });
+  }
+
   /* ---- Page loader: minimal progress bar at top ---- */
   var loader = qs('#pageLoader');
   if (loader) {
