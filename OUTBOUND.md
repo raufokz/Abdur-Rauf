@@ -243,9 +243,58 @@ Abdur
 **Send once, follow up once, then stop.** A third email converts almost nobody and costs you the
 domain reputation.
 
+### If prospects are not replying
+
+- Do not combine an unverified seller lead with a service pitch. Lead with one real observation about that agent’s website or marketing, then make one small ask.
+- Write to agents who plausibly need the exact help you offer; personalize the first two lines and link one relevant proof page, not a long list of services.
+- Offer the $100 trial only after defining its hours or deliverables. A price without scope can sound risky, not low-friction.
+- Send a small, researched batch, track replies by audience and email angle, and change one variable at a time. Check sender authentication and deliverability before increasing volume.
+- Keep the follow-up polite, honor opt-outs immediately and do not treat silence as permission for repeated contact.
+
+### Version C — offer a defined starter month (not a vague discount)
+
+Use this only when the agent's website or marketing presence is a genuine fit. Personalise the bracketed detail; do not imply a lead, client relationship or result that does not exist.
+
+**Subject:** `a small first-month support plan for {Brokerage}`
+
+```
+Hi {Name},
+
+I support U.S. real estate agents with listing promotion, website updates, CRM follow-up and day-to-day marketing. I have worked on U.S. real estate campaigns and have supported Houston Realtor Veronica Medellin with website and listing-promotion tasks: https://www.veronicasellshouston.com/
+
+I noticed {one real, specific observation about their website or listing workflow}. If this is useful, I can suggest a small task list for a one-month trial at $100. We would agree the exact hours or deliverables first, so you know what is included; there is no promise of leads or sales.
+
+Would a short call or a reply with your top priority be easier?
+
+Best,
+Abdur Rauf
+Real Estate Support & Marketing
+Rawalpindi, Pakistan · working remotely with U.S. teams
++92 370 1913453 | rauforakzai10@gmail.com
+Portfolio: https://raufokz.github.io/Abdur-Rauf/
+```
+
+**Important:** Name Veronica or link her site in cold outreach only if she is comfortable being referenced; never imply an endorsement or testimonial. The seller-valuation example is only appropriate if that lead is real, properly sourced, authorised for sharing, and the recipient understands the price and terms before any transfer. Do not invent a homeowner request or imply Domestic Real Estate has endorsed a lead. In a first-touch cold email, a specific website observation plus a clear service offer is more credible than an unexpected lead-for-sale pitch. Follow the email rules that apply to you and your recipients, use a legitimate contact list, identify yourself honestly and honor opt-outs.
+
 ---
 
-## 4. Weekly rhythm
+## 4. Keyword and AI-search content plan
+
+These are **seed topics**, not claimed Google Trends winners or search-volume data. Validate them in Google Trends for United States (compare the U.S. nationally and any actual service area), then compare query language and conversions in Search Console before selecting targets.
+
+| Search intent | Seed phrases to compare | Best page |
+|---|---|---|
+| Hire ongoing agent support | real estate virtual assistant; real estate assistant for Realtors; remote real estate virtual assistant | `services/real-estate-virtual-assistant.html` |
+| Listings and promotion | real estate listing management; Realtor listing marketing; property listing social media | Real-estate VA page (split into a dedicated page only after evidence of distinct demand) |
+| Systems and follow-up | real estate CRM management; real estate lead follow up; GoHighLevel real estate automation | CRM service and VA page |
+| Websites and landing pages | Realtor website management; real estate landing page; real estate website developer | `services/real-estate-web-development.html` |
+| Local employment | PHP developer Rawalpindi; WordPress developer Islamabad; technical operations jobs Islamabad | CV and recruiter profile; keep job-seeker intent distinct from client-service landing pages |
+
+For SEO plus AEO/GEO, publish concise answers to real questions, show who is responsible for each service, use accurate Organization/Person/Service markup, link to public work, and keep claims verifiable. Do not add fake FAQ answers, fabricated reviews, town-name doorway pages or schema for services that are not actually offered. Recheck Google Trends over a defined window and region; trend interest is relative, not an absolute search-volume count.
+
+---
+
+## 5. Weekly rhythm
 
 Volume is the variable most people get wrong — they do a burst, get no reply, and conclude
 outbound does not work.
@@ -264,7 +313,7 @@ beats any amount of polish about yours.
 
 ---
 
-## 5. Tracking
+## 6. Tracking
 
 Track outcomes somewhere, or you cannot tell which channel is worth the hours:
 
