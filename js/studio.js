@@ -218,42 +218,70 @@
 
   /* ---------- projects ---------- */
   const P = 'assets/images/projects/';
+  const SH = P + 'shots/';
+  // t = filter tags: realestate | php | wordpress | js | business
   const projects = [
-    { name: 'OmniReferral', cat: 'Laravel · Lead engine', f: 'laravel', img: P + 'omnireferral.webp', link: 'case-studies/omnireferral.html', live: 'https://omnireferral.us', tech: ['Laravel', 'PHP', 'MySQL', 'Bootstrap'], desc: 'Buyer & seller lead platform. A four-step intake qualifies each request, then routes it by ZIP code to the right agent’s dashboard.', featured: true, caseStudy: true },
-    { name: 'iProply', cat: 'Core PHP · Property search', f: 'laravel', img: P + 'iproply.webp', link: 'case-studies/iproply.html', live: 'https://iproply.com', tech: ['PHP', 'MySQL', 'JavaScript'], desc: 'Property search platform — filter by location, type, buy-or-rent and price, or connect directly with an agent.', caseStudy: true },
-    { name: 'TenantFlow', cat: 'React · Property management', f: 'js', img: P + 'tenantflow.webp', link: 'https://tenantflow.app', tech: ['React', 'Dashboard', 'Role-based'], desc: 'Landlord dashboard — tenants, rent payments, maintenance complaints and property records in one view.' },
-    { name: 'MRLink', cat: 'Next.js · SaaS', f: 'js', img: P + 'mrlink.webp', link: 'https://mrlink.app', tech: ['Next.js', 'Laravel', 'Supabase'], desc: 'Link-in-bio platform: every social profile, product and contact method behind one branded link.' },
-    { name: 'Open Referral', cat: 'WordPress · Referrals', f: 'wordpress', img: P + 'open-referral.webp', link: 'https://openreferral.us', tech: ['WordPress', 'PHP', 'MySQL'], desc: 'Referral platform connecting buyers, sellers and agents, with tiered virtual-assistant plans.' },
-    { name: 'Company Hub', cat: 'Angular · Internal tool', f: 'js', img: P + 'softoteam.png', link: 'https://github.com/SoftoSol/SoftoTeam-web', tech: ['Angular', 'TypeScript', 'REST'], desc: 'Team collaboration suite with HR management, task tracking and real-time updates.' },
-    { name: 'Attendance System', cat: 'Laravel · Dashboard', f: 'laravel', img: P + 'attendance-system.webp', link: 'https://github.com/raufokz/attendance-system', tech: ['Laravel', 'MySQL', 'Chart.js'], desc: 'Employee attendance management with an analytics dashboard.' },
-    { name: 'One Church United', cat: 'Laravel · Community', f: 'laravel', img: P + 'onechurchunited.webp', link: 'https://onechurchuniteddmv.com', tech: ['Laravel', 'PHP', 'MySQL'], desc: 'Church community platform with events and donor tools.' },
-    { name: 'Axis Referral', cat: 'WordPress · Finance', f: 'wordpress', img: P + 'axis-referral.webp', link: 'https://axisreferral.com', tech: ['WordPress', 'PHP'], desc: 'Custom referral-marketing site for a financial services brand.' },
-    { name: 'Trufijo', cat: 'WordPress · Business', f: 'wordpress', img: P + 'trufijo.webp', link: 'https://tufijo.com', tech: ['WordPress', 'Elementor'], desc: 'Bilingual business website with a custom Elementor theme.' },
-    { name: 'Quiz By Rauf', cat: 'Angular · App', f: 'js', img: P + 'quiz-by-rauf.webp', link: 'https://quiz-by-rauf.vercel.app/home', tech: ['Angular', 'TypeScript'], desc: 'Quiz app with dynamic questions, live scoring and smooth animations.' },
-    { name: 'Shooter Game', cat: 'JavaScript · Canvas', f: 'js', img: P + 'shooter_game.webp', link: 'https://shootergame-raufokz.netlify.app', tech: ['JavaScript', 'Canvas'], desc: 'Browser arcade shooter with keyboard controls and score tracking.' },
+    { name: 'OmniReferral', cat: 'Laravel · Lead engine', t: ['realestate', 'php'], img: P + 'omnireferral.webp', link: 'case-studies/omnireferral.html', tech: ['Laravel', 'PHP', 'MySQL', 'Bootstrap'], desc: 'Buyer & seller lead platform. A four-step intake qualifies each request, then routes it by ZIP code to the right agent’s dashboard.', featured: true, caseStudy: true },
+    { name: 'iProply', cat: 'Core PHP · Property search', t: ['realestate', 'php'], img: P + 'iproply.webp', link: 'case-studies/iproply.html', tech: ['PHP', 'MySQL', 'JavaScript'], desc: 'Homes for sale and rent — filter by location, type, buy-or-rent and price, or connect directly with a local agent.', caseStudy: true },
+    { name: 'LeadVault', cat: 'Lead marketplace', t: ['realestate', 'js'], img: SH + 'leadvault.jpg', link: 'https://axis.axisreferral.com', tech: ['Marketplace', 'Credits', 'ZIP search'], desc: 'Buy verified, TCPA-documented motivated-seller leads by county and ZIP in 60 seconds. No contracts, no sales calls.' },
+    { name: 'PakFix.pk', cat: 'PHP · AI service platform', t: ['php', 'business'], img: SH + 'pakfix.jpg', link: 'https://pakfix.pk', tech: ['PHP', 'AI diagnosis', 'Marketplace'], desc: 'Describe a repair problem, get an instant AI diagnosis and upfront estimate, then book identity-verified local pros across Pakistan.' },
+    { name: 'DealsDown', cat: 'WordPress · Real estate SaaS', t: ['realestate', 'wordpress'], img: SH + 'dealsdown.jpg', link: 'https://dealsdown.com', tech: ['WordPress', 'Lead flow', 'Follow-up'], desc: 'AI intelligence, professional callers and automated follow-up so realtors, wholesalers and brokers secure every seller lead.' },
+    { name: 'Relowcaters', cat: 'PHP · Real estate ecosystem', t: ['realestate', 'php'], img: SH + 'relowcaters.jpg', link: 'https://relowcaters.com', tech: ['PHP', 'Directory', 'Quotes'], desc: 'One platform connecting people with real estate pros, mortgage providers, home services and virtual assistants.' },
+    { name: 'TheScamAdvisor', cat: 'PHP · Trust & safety', t: ['php'], img: SH + 'thescamadvisor.jpg', link: 'https://thescamadvisor.com', tech: ['PHP', 'WHOIS', 'SSL checks'], desc: 'Website reputation checker — trust ratings, SSL history, WHOIS records and verified reviews before you browse or buy.' },
+    { name: 'Aesyrix', cat: 'WordPress · Company site', t: ['wordpress', 'business'], img: SH + 'aesyrix.jpg', link: 'https://aesyrix.com', tech: ['WordPress', 'SEO', 'Performance'], desc: 'Site for the software development & digital marketing company where I lead technical operations.' },
+    { name: 'Open Referral', cat: 'Web app · Referrals', t: ['realestate', 'js'], img: P + 'open-referral.webp', link: 'https://openreferral.us', tech: ['Web app', 'PHP', 'MySQL'], desc: 'Referral platform connecting buyers, sellers and agents — exclusive leads in each agent’s own ZIP codes, under tiered plans.' },
+    { name: 'Open Referral Portal', cat: 'PHP · Admin dashboard', t: ['realestate', 'php'], img: SH + 'motivatedhomeleads.jpg', link: 'https://motivatedhomeleads.com', tech: ['PHP', 'Auth', 'Dashboard'], desc: 'Authenticated staff & admin portal for the exclusive lead network; agents work from the companion mobile app.' },
+    { name: 'Leadiums', cat: 'WordPress · Lead generation', t: ['realestate', 'wordpress'], img: SH + 'leadiums.jpg', link: 'https://leadiums.com', tech: ['WordPress', 'Lead gen', 'VAs & ISAs'], desc: 'Done-for-you lead generation, virtual assistants, ISAs and digital marketing for real estate agents.' },
+    { name: 'Motivated Seller Leads', cat: 'WordPress · Lead gen', t: ['realestate', 'wordpress'], img: SH + 'motivatedsellerleads.jpg', link: 'https://motivatedsellerleads.us', tech: ['WordPress', 'Landing page', 'SEO'], desc: 'Exclusive, verified seller leads for investors, wholesalers, flippers and agents.' },
+    { name: 'Pay at Closing Leads', cat: 'WordPress · Lead gen', t: ['realestate', 'wordpress'], img: SH + 'payatclosing.jpg', link: 'https://payatclosingrealestateleads.us', tech: ['WordPress', 'Funnels', 'SEO'], desc: 'Buyer and seller referrals where agents pay a success fee only after a transaction closes.' },
+    { name: 'Axis Referral', cat: 'Web app · Referrals', t: ['realestate', 'wordpress'], img: P + 'axis-referral.webp', link: 'https://axisreferral.com', tech: ['WordPress', 'PHP'], desc: 'Agents set their target market, client type and referral goals, then join the referral network instantly.' },
+    { name: 'Xio Travel Ltd', cat: 'Travel · Flights & blog', t: ['business'], img: SH + 'xiotravel.jpg', link: 'https://xiotravelltd.co.uk', tech: ['Flight search', 'Blog', 'UK'], desc: 'London-based travel site — compare flights, read honest flight reviews and destination guides, then call to book.' },
+    { name: 'T and T Global Services', cat: 'Travel · UK agency', t: ['business'], img: SH + 'tandt.jpg', link: 'https://tandt.services', tech: ['Travel', 'Articles', 'UK'], desc: 'UK travel services site with destination articles, contact and booking enquiries.' },
+    { name: 'Trufijo', cat: 'Web app · Business support', t: ['business', 'wordpress'], img: P + 'trufijo.webp', link: 'https://trufijo.com', tech: ['Web app', 'Bilingual'], desc: 'Dedicated virtual assistants, ISAs, cold callers, 24/7 receptionists and marketing support for growing businesses.' },
+    { name: 'Seven Tech LLC', cat: 'WordPress · Company site', t: ['wordpress', 'business'], img: P + 'seventechllc.webp', link: 'https://seventechllc.com', tech: ['WordPress', 'PHP'], desc: 'Tech company website with service pages and contact integration — “Built seven times better”.' },
+    { name: 'TenantFlow', cat: 'React · Property management', t: ['realestate', 'js'], img: P + 'tenantflow.webp', link: 'https://tenantflow.app', tech: ['React', 'Dashboard', 'Role-based'], desc: 'Landlord dashboard — tenants, rent payments, maintenance complaints and property records in one view.' },
+    { name: 'MRLink', cat: 'Next.js · SaaS', t: ['js'], img: P + 'mrlink.webp', link: 'https://mrlink.app', tech: ['Next.js', 'Laravel', 'Supabase'], desc: 'Link-in-bio platform: every social profile, product and contact method behind one branded link.' },
+    { name: 'Company Hub', cat: 'Angular · Internal tool', t: ['js'], img: P + 'softoteam.png', link: 'https://github.com/SoftoSol/SoftoTeam-web', tech: ['Angular', 'TypeScript', 'REST'], desc: 'Team collaboration suite with HR management, task tracking and real-time updates.' },
+    { name: 'Attendance System', cat: 'Laravel · Dashboard', t: ['php'], img: P + 'attendance-system.webp', link: 'https://github.com/raufokz/attendance-system', tech: ['Laravel', 'MySQL', 'Chart.js'], desc: 'Employee attendance management with an analytics dashboard.' },
+    { name: 'One Church United', cat: 'Laravel · Community', t: ['php'], img: P + 'onechurchunited.webp', link: 'https://onechurchuniteddmv.com', tech: ['Laravel', 'PHP', 'MySQL'], desc: 'Church community platform with events and donor tools.' },
+    { name: 'Quiz By Rauf', cat: 'Angular · App', t: ['js'], img: P + 'quiz-by-rauf.webp', link: 'https://quiz-by-rauf.vercel.app/home', tech: ['Angular', 'TypeScript'], desc: 'Quiz app with dynamic questions, live scoring and smooth animations.' },
+    { name: 'Shooter Game', cat: 'JavaScript · Canvas', t: ['js'], img: P + 'shooter_game.webp', link: 'https://shootergame-raufokz.netlify.app', tech: ['JavaScript', 'Canvas'], desc: 'Browser arcade shooter with keyboard controls and score tracking.' },
   ];
   const grid = $('#projects');
+  const moreBtn = $('#moreBtn');
+  const LIMIT = 9;
+  let curFilter = 'all', showAll = false;
   const arrow = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-  const renderProjects = (filter) => {
-    const list = projects.filter((p) => filter === 'all' || p.f === filter);
+  const renderProjects = () => {
+    const all = projects.filter((p) => curFilter === 'all' || p.t.includes(curFilter));
+    const list = showAll ? all : all.slice(0, LIMIT);
     grid.innerHTML = list.map((p, i) => {
       const ext = p.link.startsWith('http');
-      return `<a class="card${p.featured && filter === 'all' ? ' featured' : ''}" href="${p.link}"${ext ? ' target="_blank" rel="noopener"' : ''} style="animation-delay:${i * 50}ms">
+      const host = ext ? new URL(p.link).hostname.replace(/^www\./, '') : 'case study';
+      return `<a class="card${p.featured && curFilter === 'all' ? ' featured' : ''}" href="${p.link}"${ext ? ' target="_blank" rel="noopener"' : ''} style="animation-delay:${(i % LIMIT) * 45}ms">
         ${p.caseStudy ? '<span class="badge-case">Case study</span>' : ''}
         <div class="card-media"><img src="${p.img}" alt="${p.name} — ${p.cat}" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('logo');this.onerror=null;this.src='${P}placeholder.svg'"></div>
         <div class="card-body">
           <div class="card-top"><span class="card-cat">${p.cat}</span><span class="card-arrow">${arrow}</span></div>
           <h3>${p.name}</h3>
           <p>${p.desc}</p>
-          <div class="chips">${p.tech.map((t) => `<span>${t}</span>`).join('')}</div>
+          <div class="chips">${p.tech.map((t) => `<span>${t}</span>`).join('')}<span class="host">${host}</span></div>
         </div></a>`;
     }).join('');
+    moreBtn.hidden = all.length <= LIMIT;
+    moreBtn.textContent = showAll ? 'Show fewer' : `Show all ${all.length} projects`;
   };
+  $('#countAll').textContent = projects.length;
   $$('.filter').forEach((b) => b.addEventListener('click', () => {
     $$('.filter').forEach((x) => x.classList.toggle('is-on', x === b));
-    renderProjects(b.dataset.filter);
+    curFilter = b.dataset.filter; showAll = false;
+    renderProjects();
   }));
-  renderProjects('all');
+  moreBtn.addEventListener('click', () => {
+    showAll = !showAll; renderProjects();
+    if (!showAll) $('#work').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  });
+  renderProjects();
 
   /* ---------- stack marquee ---------- */
   const tech = [
