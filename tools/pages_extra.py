@@ -5,6 +5,28 @@ from lib import *
 from data_services import SERVICES, BY_SLUG as NEWSVC, COMMON_NOTE
 from data_blog import POSTS
 
+
+TASKS = [
+    ("Lead generation & prospect research", "real-estate-lead-generation", "Find and qualify buyers, sellers and investors"),
+    ("Cold calling & buyer/seller lead follow-up", "real-estate-isa-inside-sales", "Calls and call-backs using your scripts"),
+    ("Email & text follow-ups", "real-estate-crm-follow-up", "Plans that keep every lead warm"),
+    ("Appointment setting", "real-estate-isa-inside-sales", "Calendar booked, hot leads handed off"),
+    ("CRM management & pipeline organization", "real-estate-crm-follow-up", "Stages, tags, clean data"),
+    ("Data entry & database management", "real-estate-admin-data-entry-support", "Accurate contacts and spreadsheets"),
+    ("Property listing updates", "mls-listing-management", "Authorized MLS entries, price and status changes"),
+    ("Websites & landing pages", "realtor-website-design", "Fast, lead-ready pages"),
+    ("Facebook Marketplace & social media marketing", "facebook-marketplace-real-estate", "Consistent posting and promotion"),
+    ("Property marketing & listing pages", "real-estate-landing-pages", "Single-property pages and promotion"),
+    ("AI listing videos", "ai-property-listing-videos", "Reels and walk-through videos from your photos"),
+    ("Automation, email & SMS workflows", "real-estate-automation-workflows", "Instant replies and drip sequences"),
+    ("Digital marketing & Meta Ads", "real-estate-digital-marketing-meta-ads", "Ads, tracking and reporting"),
+    ("Technical SEO, AEO & GEO", "real-estate-seo-audit", "Be found in Google and AI answers"),
+    ("Team operations, hiring & onboarding", "real-estate-team-operations-hiring-support", "SOPs, interviews, onboarding"),
+    ("General administrative support", "real-estate-admin-data-entry-support", "Inbox, calendar and the repeatable rest"),
+]
+def tasks_html(P, cls="task-grid"):
+    return f'<ul class="{cls}">' + "".join(f'<li><span><a href="{P}services/{sl}.html">{esc(t)}</a><small>{esc(d)}</small></span></li>' for t, sl, d in TASKS) + "</ul>"
+
 H2 = 'style="font-size:clamp(26px,3vw,38px);font-weight:750;letter-spacing:-.025em;margin:0 0 20px"'
 
 def hero(kicker, h1, lede, P, actions=None, soft=None):
@@ -230,13 +252,15 @@ def for_realtors():
 <p class="lead">Websites, CRM follow-up, listings, AI videos, lead generation and SEO — handled by one developer who also understands real estate sales. Supporting a Houston HomeSmart agent today.</p>
 <div class="hero-actions"><a class="btn btn-accent btn-lg shine" href="free-realtor-website-audit.html">Get a free audit →</a><a class="btn btn-ghost btn-lg" href="pricing.html#trial">$100 trial month</a><a class="btn btn-wa btn-lg" href="{wa()}" target="_blank" rel="noopener">WhatsApp</a></div>
 <div class="re-float"><a href="services/realtor-website-design.html">Websites</a><a href="services/real-estate-crm-follow-up.html">CRM follow-up</a><a href="services/mls-listing-management.html">MLS listings</a><a href="services/ai-property-listing-videos.html">AI videos</a><a href="services/real-estate-seo-audit.html">SEO · GEO · AEO</a><a href="services/real-estate-cold-email-outreach.html">Cold email</a></div></div></section>
-<section class="band"><div class="band-h"><span class="kicker">Services</span><h2>Eleven ways to take work off your desk.</h2></div>
+<section class="band"><div class="band-h"><span class="kicker">Services</span><h2>{len(SERVICES)} ways to take work off your desk.</h2></div>
 <div class="bento-re">{''.join(f'<a class="fcard reveal tilt" href="services/{s["slug"]}.html"><span class="ico">{s["icon"]}</span><h3>{esc(s["name"])}</h3><p>{esc(s["blurb"])}</p><span class="go">Learn more →</span></a>' for s in SERVICES)}</div></section>
+<section class="band tight"><div class="band-h"><span class="kicker">Your to-do list, covered</span><h2>Everything I can handle for you.</h2><p>Lead generation, calling, follow-up, CRM, listings, websites, social, video, automation, ads, SEO and admin — each item links to its service page.</p></div>{tasks_html("")}</section>
 <section class="band tight"><div class="band-h"><span class="kicker">Find your fit</span><h2>Pages for your kind of business.</h2></div>
 <div class="cards"><a class="fcard reveal" href="for/houston-realtors.html"><span class="ico">🤠</span><h3>Houston Realtors</h3><p>Local website, SEO and follow-up support from someone already working with a Houston agent.</p><span class="go">Open →</span></a>
 <a class="fcard reveal" href="for/real-estate-teams-brokerages.html"><span class="ico">🏢</span><h3>Teams &amp; brokerages</h3><p>Shared operations, ISA cover and consistent systems.</p><span class="go">Open →</span></a>
 <a class="fcard reveal" href="for/real-estate-investors-wholesalers.html"><span class="ico">📈</span><h3>Investors &amp; wholesalers</h3><p>Deal-flow outreach, cold email, landing pages and follow-up.</p><span class="go">Open →</span></a>
-<a class="fcard reveal" href="for/new-realtors-solo-agents.html"><span class="ico">🌱</span><h3>New &amp; solo agents</h3><p>An affordable first system: site, CRM, content and follow-up.</p><span class="go">Open →</span></a></div></section>
+<a class="fcard reveal" href="for/new-realtors-solo-agents.html"><span class="ico">🌱</span><h3>New &amp; solo agents</h3><p>An affordable first system: site, CRM, content and follow-up.</p><span class="go">Open →</span></a>
+<a class="fcard reveal" href="for/free-realtor-profile.html"><span class="ico">🎁</span><h3>Free Realtor profile</h3><p>Get listed free on Domestic Real Estate, plus a free listing promotion.</p><span class="go">Open →</span></a></div></section>
 <section class="band"><div class="band-h"><span class="kicker">How it works</span><h2>Simple, written, low-risk.</h2></div><div class="process-row">{''.join(f'<div class="pstep reveal"><h3>{esc(a)}</h3><p>{esc(b)}</p></div>' for a, b in steps)}</div>
 <div class="proof" style="margin-top:34px"><div><b>Houston, TX</b><span>HomeSmart Realtor supported</span></div><div><b>$100</b><span>one-month starter trial</span></div><div><b>US hours</b><span>overlap from Pakistan</span></div><div><b>No lock-in</b><span>cancel any month</span></div></div></section>
 <section class="band tight"><div class="contact-split"><div><span class="kicker">See it live</span><h2 {H2}>Reference &amp; demo</h2><a class="shot-fig reveal" href="{VERONICA}" target="_blank" rel="noopener"><img src="assets/images/projects/shots/veronica-medellin.webp" alt="Homepage of veronicasellshouston.com — bilingual Houston Realtor with HomeSmart" width="790" height="562" loading="lazy"><figcaption><b>Live client site</b> · veronicasellshouston.com — Houston Realtor website I support ↗</figcaption></a><div class="contact-info">
@@ -313,6 +337,34 @@ def niche(n):
     jl = faq_ld_page(path, n["title"], n["desc"], n["faqs"], n["name"], [("For Realtors", "for-realtors.html")])
     write(path, shell(path, 1, "realtors", n["title"], n["desc"], main, jl))
 
+
+def free_profile():
+    path = "for/free-realtor-profile.html"; P = "../"; u = url_of(path)
+    JOIN = "https://www.domesticrealestate.us/realtors/join"
+    title = "Free Realtor Profile & Free Listing Promotion — Domestic Real Estate | Abdur Rauf"
+    desc = "Realtors can add a profile to the Domestic Real Estate platform for free and get one listing promoted free of charge. Built by Abdur Rauf, who also offers remote real estate support."
+    faqs = [("Is the Realtor profile really free?", "Yes. Adding your Realtor profile to Domestic Real Estate is free. Submit it using the join form."),
+            ("What does the free listing promotion include?", "I can create or promote one of your property listings free of charge so you can judge the quality of my work. Send the listing details and photos you are authorised to use."),
+            ("Do I have to hire you afterwards?", "No. The profile and the single listing promotion carry no obligation. If you want ongoing help, I also offer remote support from a 1-month $100 trial."),
+            ("What can the platform do?", "Buyers and sellers can discover Realtors, view profiles and listings, and contact agents directly.")]
+    main = f"""{crumbs([("Home", P + "index.html"), ("For Realtors", P + "for-realtors.html"), ("Free Realtor profile", "")])}
+<section class="page-hero">{aurora()}<div class="wrap"><div><span class="kicker">Free for Realtors</span>
+<h1>Get a free Realtor profile<br><span class="soft">on Domestic Real Estate.</span></h1>
+<p class="lede">I built Domestic Real Estate so buyers and sellers can discover Realtors, view profiles and listings, and connect with agents directly. Add your profile for free — and I'll promote one of your listings at no charge so you can see how I work.</p>
+<div class="hero-actions"><a class="btn btn-accent btn-lg shine" href="{JOIN}" target="_blank" rel="noopener" data-track="click_free_profile">Submit my free profile ↗</a><a class="btn btn-wa btn-lg" href="{wa('Yes — I would like the free Realtor profile and listing promotion.')}" target="_blank" rel="noopener">Reply “Yes” on WhatsApp</a></div></div>
+<img class="avatar-hero" src="{P}assets/images/my-images/avatar-cartoon.webp" alt="Cartoon portrait of Abdur Rauf with a laptop and a house" width="360" height="360"></div></section>
+<section class="band tight"><div class="band-h"><span class="kicker">How it works</span><h2>Three simple steps.</h2></div>
+<div class="process-row"><div class="pstep reveal"><h3>1 · Submit</h3><p>Fill in the Realtor join form on Domestic Real Estate.</p></div><div class="pstep reveal"><h3>2 · Send a listing</h3><p>Email or WhatsApp a listing's details and photos you are authorised to use.</p></div><div class="pstep reveal"><h3>3 · See the result</h3><p>I add your profile and promote the listing. No obligation afterwards.</p></div></div>
+<div class="contact-split" style="margin-top:50px"><div><span class="kicker">Recent work</span><h2 {H2}>See what I've built</h2><div class="contact-info">
+<a class="cinfo" href="https://www.domesticrealestate.us/" target="_blank" rel="noopener"><span class="i">🏘️</span><div><b>domesticrealestate.us</b><span>Realtor directory &amp; listings platform</span></div></a>
+<a class="cinfo" href="{VERONICA}" target="_blank" rel="noopener"><span class="i">🏠</span><div><b>veronicasellshouston.com</b><span>Houston Realtor website I support</span></div></a>
+<a class="cinfo" href="https://domestic-re.vercel.app/" target="_blank" rel="noopener"><span class="i">🧪</span><div><b>domestic-re.vercel.app</b><span>Platform build preview</span></div></a></div>
+<p class="note" style="margin-top:18px">{esc(COMMON_NOTE)}</p></div>
+{lead_form("lead-free-profile", 1, "Free website audit", compact=False, heading="Prefer I set it up for you?", sub="Send your details and I'll reply within one business day.", subject="Free Realtor profile request")}</div>
+<div style="margin-top:70px"><h2 {H2}>Questions</h2>{faq_html(faqs)}</div>
+{cta_band("Want ongoing help too?", "I'm open to long-term remote work as a Virtual Assistant, Account Coordinator or Real Estate Support Specialist.", 1, "1-month $100 starter trial")}</section>"""
+    write(path, shell(path, 1, "realtors", title, desc, main, faq_ld_page(path, title, desc, faqs, "Free Realtor profile", [("For Realtors", "for-realtors.html")])))
+
 # ------------------------------------------------------------------ about
 TIMELINE = [("2023", "Office Boy → office support", "Kept the office running while watching the developers work. Started learning how websites are built after hours."),
             ("Self-taught", "HTML, CSS, JavaScript and PHP", "Learned on evenings and weekends with free tutorials. No bootcamp, no degree — just consistency."),
@@ -363,7 +415,11 @@ def hire():
     desc = "Abdur Rauf is open to onsite roles in Rawalpindi and Islamabad, remote roles and opportunities abroad: PHP/WordPress/full stack, technical operations lead, real estate VA/ISA, digital marketing and more."
     faqs = [("Where can Abdur work?", "Onsite in Rawalpindi or Islamabad, remotely, or abroad where relocation and visa support are available."), ("What roles is he looking for?", "Full stack and PHP/WordPress development, technical operations lead, real estate VA/ISA/lead manager, digital marketing and Meta Ads, inside sales/BD, cold email and lead gen, team lead or project coordinator, and executive/admin assistant."), ("How can I get his CV?", "Download the PDF from this page or view the web CV.")]
     main = f"""{crumbs([("Home", "index.html"), ("Hire me", "")])}
-{hero("Open to work", "Hire a developer who<br>also understands sales.", "Onsite in Rawalpindi or Islamabad, fully remote, or abroad. Recruiters and employers: here are the roles I fit and the fastest ways to reach me.", P, actions='<a class="btn btn-accent btn-lg shine" href="assets/doc/pdf/AbdurRauf.pdf" target="_blank" rel="noopener">Download CV (PDF) ↓</a><a class="btn btn-ghost btn-lg" href="cv.html">View web CV</a><a class="btn btn-wa btn-lg" href="' + wa("Hi Abdur, I would like to discuss a role.") + '" target="_blank" rel="noopener">WhatsApp</a>')}
+{hero("Open to work", "Hire a developer who<br>also runs real estate ops.", "Onsite in Rawalpindi or Islamabad, fully remote, or abroad. Recruiters and employers: here are the roles I fit and the fastest ways to reach me.", P, actions='<a class="btn btn-accent btn-lg shine" href="assets/doc/pdf/AbdurRauf.pdf" target="_blank" rel="noopener">Download CV (PDF) ↓</a><a class="btn btn-ghost btn-lg" href="cv.html">View web CV</a><a class="btn btn-wa btn-lg" href="' + wa("Hi Abdur, I would like to discuss a role.") + '" target="_blank" rel="noopener">WhatsApp</a>')}
+<section class="band tight"><div class="band-h"><span class="kicker">Where I'm looking</span><h2>Three ways to work with me.</h2></div>
+<div class="cards"><div class="fcard reveal"><span class="ico">🇺🇸</span><h3>U.S.-based remote roles</h3><p>Virtual Assistant, Account Coordinator, ISA / lead manager or Real Estate Support Specialist for a Realtor, investor, brokerage or team — long-term, with U.S. hours overlap.</p><a class="go" href="for-realtors.html">Realtor services →</a></div>
+<div class="fcard reveal"><span class="ico">🏢</span><h3>Onsite — Rawalpindi / Islamabad</h3><p>PHP / WordPress / full stack developer, technical operations lead, digital marketing or team-lead roles at a local company or software house.</p><a class="go" href="cv.html">View CV →</a></div>
+<div class="fcard reveal"><span class="ico">✈️</span><h3>Abroad &amp; international remote</h3><p>Open to relocation for the right role, and to remote positions with companies anywhere that value a developer who also understands sales and operations.</p><a class="go" href="contact.html">Contact me →</a></div></div></section>
 <section class="band tight"><div class="band-h"><span class="kicker">Roles</span><h2>Eight roles I can step into.</h2></div><div class="cards">{''.join(f'<div class="fcard reveal"><span class="num">{i+1:02d}</span><h3>{esc(t)}</h3><p>{esc(b)}</p></div>' for i, (t, b) in enumerate(ROLES))}</div></section>
 <section class="band"><div class="contact-split"><div><span class="kicker">Availability</span><h2 {H2}>Where &amp; how</h2><ul class="ticks"><li>Onsite — Rawalpindi / Islamabad</li><li>Remote — worldwide, U.S. overlap hours available</li><li>Abroad — open to relocation</li><li>Full-time, part-time or contract</li></ul>
 <div class="contact-info" style="margin-top:20px"><a class="cinfo" href="mailto:{EMAIL}"><span class="i">✉️</span><div><b>Email</b><span>{EMAIL}</span></div></a><a class="cinfo" href="https://www.linkedin.com/in/abdur-rauf-orakzai" target="_blank" rel="noopener"><span class="i">in</span><div><b>LinkedIn</b><span>Connect</span></div></a></div></div>
@@ -432,6 +488,8 @@ Starter offer: 1-month trial for $100, scoped in writing. No guarantees of leads
 - [Projects]({BASE}projects/)
 - [About]({BASE}about.html)
 - [Contact]({BASE}contact.html)
+- [Hire me — open to U.S. remote, Rawalpindi/Islamabad onsite and international roles]({BASE}hire-me.html)
+- [Free Realtor profile & listing promotion]({BASE}for/free-realtor-profile.html)
 
 ## Services for Realtors
 {svc}
@@ -449,6 +507,7 @@ def build_all(PAGES, reg, home_slider_html, project_list):
     for_realtors(); reg("for-realtors.html", "For U.S. Realtors", "Main", "0.9", "weekly")
     for n in NICHES:
         niche(n); reg(f"for/{n['slug']}.html", f"For {n['name']}", "Niche", "0.8", "monthly")
+    free_profile(); reg("for/free-realtor-profile.html", "Free Realtor profile", "Niche", "0.8", "monthly")
     about(); reg("about.html", "About", "Company", "0.8", "monthly")
     hire(); reg("hire-me.html", "Hire me", "Company", "0.7", "monthly")
     reg("cv.html", "CV / Resume", "Company", "0.6", "monthly")

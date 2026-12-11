@@ -267,12 +267,12 @@ def build_services_index():
   <div class="wrap"><div>
     <span class="kicker">Services</span>
     <h1>Real estate support &amp; marketing,<br><span class="soft">plus full stack development.</span></h1>
-    <p class="lede">Eleven services built for U.S. Realtors, brokerages and real estate teams — and eight development and operations services for everyone else. Delivered remotely, in overlap with U.S. business hours.</p>
+    <p class="lede">{len(SERVICES)} services built for U.S. Realtors, brokerages and real estate teams — and eight development and operations services for everyone else. Delivered remotely, in overlap with U.S. business hours.</p>
     <div class="hero-actions"><a class="btn btn-accent btn-lg shine" href="{P}contact.html">Get a free quote →</a><a class="btn btn-ghost btn-lg" href="{P}pricing.html">See pricing</a></div>
   </div></div>
 </section>
 <section class="band tight">
-  <div class="band-h"><span class="kicker">For U.S. Realtors</span><h2>Eleven ways I take work off your desk.</h2><p>Each page explains scope, process, boundaries and answers the questions agents ask first.</p></div>
+  <div class="band-h"><span class="kicker">For U.S. Realtors</span><h2>{len(SERVICES)} ways I take work off your desk.</h2><p>Each page explains scope, process, boundaries and answers the questions agents ask first.</p></div>
   <div class="bento-re">{''.join(f'<a class="fcard reveal tilt" href="{s["slug"]}.html"><span class="ico">{s["icon"]}</span><h3>{esc(s["name"])}</h3><p>{esc(s["blurb"])}</p><span class="go">Learn more →</span></a>' for s in SERVICES)}</div>
 </section>
 <section class="band">

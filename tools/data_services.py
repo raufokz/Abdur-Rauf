@@ -434,4 +434,7 @@ SERVICES = [
  ),
 ]
 
+from data_services_more import MORE
+SERVICES += MORE
+
 BY_SLUG = {s["slug"]: s for s in SERVICES}

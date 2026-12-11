@@ -14,6 +14,8 @@ Starter offer: 1-month trial for $100, scoped in writing. No guarantees of leads
 - [Projects](https://raufokz.github.io/Abdur-Rauf/projects/)
 - [About](https://raufokz.github.io/Abdur-Rauf/about.html)
 - [Contact](https://raufokz.github.io/Abdur-Rauf/contact.html)
+- [Hire me — open to U.S. remote, Rawalpindi/Islamabad onsite and international roles](https://raufokz.github.io/Abdur-Rauf/hire-me.html)
+- [Free Realtor profile & listing promotion](https://raufokz.github.io/Abdur-Rauf/for/free-realtor-profile.html)
 
 ## Services for Realtors
 - [Realtor website design & management](https://raufokz.github.io/Abdur-Rauf/services/realtor-website-design.html): Fast, mobile-first Realtor websites with IDX-ready search, property pages, agent profiles and lead capture — built and kept up to date.
@@ -27,6 +29,10 @@ Starter offer: 1-month trial for $100, scoped in writing. No guarantees of leads
 - [Cold email outreach](https://raufokz.github.io/Abdur-Rauf/services/real-estate-cold-email-outreach.html): Compliant, plain-text cold email campaigns for agents, investors and lead sellers — domain setup, copy, sequences and reply handling.
 - [Social media marketing](https://raufokz.github.io/Abdur-Rauf/services/real-estate-social-media-marketing.html): Content planning, scheduling and community management for Realtors across Instagram, Facebook, LinkedIn, YouTube and TikTok.
 - [Remote ISA / inside sales](https://raufokz.github.io/Abdur-Rauf/services/real-estate-isa-inside-sales.html): Remote inside sales agent support: lead qualification, call and text follow-up, appointment setting and hot-lead hand-off.
+- [Admin, data entry & database support](https://raufokz.github.io/Abdur-Rauf/services/real-estate-admin-data-entry-support.html): General administrative help for agents and teams: data entry, database cleanup, spreadsheets, inbox and calendar, and tidy records.
+- [Automation, email & SMS workflows](https://raufokz.github.io/Abdur-Rauf/services/real-estate-automation-workflows.html): Technical automation for agents: CRM workflows, instant lead replies, email and SMS sequences, reminders, forms and reporting.
+- [Digital marketing & Meta Ads](https://raufokz.github.io/Abdur-Rauf/services/real-estate-digital-marketing-meta-ads.html): Facebook and Instagram ads, email campaigns, landing pages and tracking set up for Realtors — with Fair Housing rules respected.
+- [Team operations, hiring & onboarding](https://raufokz.github.io/Abdur-Rauf/services/real-estate-team-operations-hiring-support.html): Technical operations and HR-style support for teams: recruiting and interviewing assistants, onboarding, SOPs, tool access and workflow management.
 
 ## Guides
 - [Real estate SEO checklist for Realtors](https://raufokz.github.io/Abdur-Rauf/blog/real-estate-seo-checklist.html): Google Business Profile, local pages, schema, speed and the IDX trap — a practical checklist you can work through in a weekend.
