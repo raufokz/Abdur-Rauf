@@ -4,6 +4,7 @@ import html, json, os
 from lib import *
 from data_services import SERVICES, BY_SLUG as NEWSVC, COMMON_NOTE
 from data_blog import POSTS
+import blocks as B
 
 
 TASKS = [
@@ -288,6 +289,8 @@ def for_realtors():
 <section class="band"><div class="band-h"><span class="kicker">Services</span><h2>{len(SERVICES)} ways to take work off your desk.</h2></div>
 <div class="bento-re">{''.join(f'<a class="fcard reveal tilt" href="services/{s["slug"]}.html"><span class="ico">{s["icon"]}</span><h3>{esc(s["name"])}</h3><p>{esc(s["blurb"])}</p><span class="go">Learn more →</span></a>' for s in SERVICES)}</div></section>
 {rt_section("")}
+{B.blk_demo("")}
+{B.blk_asks("")}
 <section class="band tight"><div class="band-h"><span class="kicker">Find your fit</span><h2>Pages for your kind of business.</h2></div>
 <div class="cards"><a class="fcard reveal" href="for/houston-realtors.html"><span class="ico">🤠</span><h3>Houston Realtors</h3><p>Local website, SEO and follow-up support from someone already working with a Houston agent.</p><span class="go">Open →</span></a>
 <a class="fcard reveal" href="for/real-estate-teams-brokerages.html"><span class="ico">🏢</span><h3>Teams &amp; brokerages</h3><p>Shared operations, ISA cover and consistent systems.</p><span class="go">Open →</span></a>
@@ -464,6 +467,8 @@ def about():
 <section class="band tight"><div class="band-h"><span class="kicker">Behind the screen</span><h2>A few snapshots.</h2><p>Swipe the strip, and tap a photo to enlarge it. The person who answers your messages, in daylight.</p></div>
 <div class="gallery" data-lightbox tabindex="0" aria-label="Photo gallery, scroll sideways. Click a photo to enlarge.">{gal}</div></section>
 <section class="band tight"><div class="band-h"><span class="kicker">Fast facts</span><h2>Hover or tap to flip.</h2></div><div class="flips">{fl}</div></section>
+{B.blk_ai("")}
+{B.blk_desk("")}
 <section class="band tight" id="play"><div class="lg" id="leadGame" data-cta="pricing.html#trial"><div><span class="kicker">Take a break</span><h2>Catch the leads.</h2><p>Real leads should never hit the floor. You have 30 seconds. Tap the houses, calls and messages. Avoid the bugs and fires.</p>
 <div class="lg-stats"><span><b data-lg-score>0</b>Score</span><span><b data-lg-time>30</b>Seconds</span><span><b data-lg-best>0</b>Best</span></div>
 <button class="btn btn-ink btn-lg shine" type="button" data-lg-start>Start game</button><p class="lg-msg" data-lg-msg aria-live="polite">Catch 🏠 📞 💬 📧, avoid 🐞 🔥</p>
@@ -496,6 +501,9 @@ def hire():
 <div class="fcard reveal"><span class="ico">🏢</span><h3>Onsite, Rawalpindi / Islamabad</h3><p>PHP / WordPress / full stack developer, technical operations lead, digital marketing or team-lead roles at a local company or software house.</p><a class="go" href="cv.html">View CV →</a></div>
 <div class="fcard reveal"><span class="ico">✈️</span><h3>Abroad &amp; international remote</h3><p>Open to relocation for the right role, and to remote positions with companies anywhere that value a developer who also understands sales and operations.</p><a class="go" href="contact.html">Contact me →</a></div></div></section>
 <section class="band tight"><div class="band-h"><span class="kicker">Roles</span><h2>Eight roles I can step into.</h2></div><div class="cards">{''.join(f'<div class="fcard reveal"><span class="num">{i+1:02d}</span><h3>{esc(t)}</h3><p>{esc(b)}</p></div>' for i, (t, b) in enumerate(ROLES))}</div></section>
+{B.blk_how("")}
+{B.blk_ai("")}
+{B.blk_locked("")}
 <section class="band"><div class="contact-split"><div><span class="kicker">Availability</span><h2 {H2}>Where &amp; how</h2><ul class="ticks"><li>Onsite, Rawalpindi / Islamabad</li><li>Remote, worldwide, U.S. overlap hours available</li><li>Abroad, open to relocation</li><li>Full-time, part-time or contract</li></ul>
 <div class="contact-info" style="margin-top:20px"><a class="cinfo" href="mailto:{EMAIL}"><span class="i">✉️</span><div><b>Email</b><span>{EMAIL}</span></div></a><a class="cinfo" href="https://www.linkedin.com/in/abdur-rauf-orakzai" target="_blank" rel="noopener"><span class="i">in</span><div><b>LinkedIn</b><span>Connect</span></div></a></div></div>
 {lead_form("lead-hire", 0, "Job / hiring enquiry", heading="Send a role or message", sub="Company, role, location and salary range help me reply quickly.", subject="Hiring enquiry", button="Send to Abdur →")}</div>

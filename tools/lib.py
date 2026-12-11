@@ -137,6 +137,7 @@ def head(path, depth, title, desc, jsonld="", robots="index, follow, max-snippet
 <link rel="stylesheet" href="{P}css/pages.css" />
 <link rel="stylesheet" href="{P}css/rt.css" />
 <link rel="stylesheet" href="{P}css/fx.css" />
+<link rel="stylesheet" href="{P}css/blocks.css" />
 <script>document.documentElement.classList.add("js");</script>
 {extra}
 {jsonld}
