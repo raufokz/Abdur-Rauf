@@ -144,4 +144,62 @@
       timer = setInterval(() => { left--; tm.textContent = left; if (left <= 0) end(); }, 1000); drop();
     });
   }
+
+  /* ---------- scroll progress bar ---------- */
+  if (!$('.fx-progress')) {
+    const bar = document.createElement('div'); bar.className = 'fx-progress'; bar.setAttribute('aria-hidden', 'true'); document.body.appendChild(bar);
+    let tick = false;
+    const upd = () => { tick = false; const h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, scrollY / h) : 0) + ')'; };
+    addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true }); upd();
+  }
+
+  /* ---------- sparkle trail (fine pointers only, [data-sparkle] areas) ---------- */
+  if (!reduce && matchMedia('(pointer: fine)').matches) {
+    $$('[data-sparkle]').forEach((area) => {
+      let last = 0;
+      area.addEventListener('pointermove', (e) => {
+        const now = performance.now(); if (now - last < 55) return; last = now;
+        const sp = document.createElement('i'); sp.className = 'fx-spark'; sp.setAttribute('aria-hidden', 'true');
+        sp.style.left = e.clientX + 'px'; sp.style.top = e.clientY + 'px';
+        sp.style.setProperty('--dx', (Math.random() * 40 - 20) + 'px'); sp.style.setProperty('--s', (.6 + Math.random() * .9).toFixed(2));
+        sp.textContent = ['✦', '✧', '•'][Math.floor(Math.random() * 3)];
+        document.body.appendChild(sp); sp.addEventListener('animationend', () => sp.remove());
+      });
+    });
+  }
+
+  /* ---------- magnetic buttons ---------- */
+  if (!reduce && matchMedia('(pointer: fine)').matches) {
+    $$('[data-magnet]').forEach((el) => {
+      el.addEventListener('pointermove', (e) => { const r = el.getBoundingClientRect(); el.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * .18).toFixed(1) + 'px,' + ((e.clientY - r.top - r.height / 2) * .25).toFixed(1) + 'px)'; });
+      el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+    });
+  }
+
+  /* ---------- photo lightbox: [data-lightbox] container, images with data-full ---------- */
+  const lbHosts = $$('[data-lightbox]');
+  if (lbHosts.length) {
+    let box = null, items = [], idx = 0, lastFocus = null;
+    const show = (i) => {
+      idx = (i + items.length) % items.length; const it = items[idx];
+      $('img', box).src = it.full; $('img', box).alt = it.alt; $('.lb-cap', box).textContent = it.cap + '  (' + (idx + 1) + '/' + items.length + ')';
+    };
+    const close = () => { if (!box) return; box.dataset.closing = '1'; box.classList.remove('on'); document.body.classList.remove('lb-open'); const gone = box; box = null; setTimeout(() => gone.remove(), 250); if (lastFocus) lastFocus.focus(); };
+    const open = (list, i) => {
+      items = list; lastFocus = document.activeElement;
+      box = document.createElement('div'); box.className = 'lb'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Photo viewer');
+      box.innerHTML = '<button class="lb-x" type="button" aria-label="Close">✕</button><button class="lb-n lb-prev" type="button" aria-label="Previous photo">‹</button><figure><img alt=""><figcaption class="lb-cap"></figcaption></figure><button class="lb-n lb-next" type="button" aria-label="Next photo">›</button>';
+      document.body.appendChild(box); document.body.classList.add('lb-open'); show(i);
+      const mine = box; requestAnimationFrame(() => { if (box === mine && !mine.dataset.closing) mine.classList.add('on'); });
+      box.addEventListener('click', (e) => { if (e.target === box || e.target.classList.contains('lb-x')) close(); else if (e.target.classList.contains('lb-prev')) show(idx - 1); else if (e.target.classList.contains('lb-next')) show(idx + 1); });
+      $('.lb-x', box).focus();
+    };
+    addEventListener('keydown', (e) => { if (!box) return; if (e.key === 'Escape') close(); else if (e.key === 'ArrowLeft') show(idx - 1); else if (e.key === 'ArrowRight') show(idx + 1); });
+    lbHosts.forEach((host) => {
+      const imgs = $$('img[data-full]', host);
+      const list = imgs.map((im) => ({ full: im.dataset.full, alt: im.alt, cap: (im.closest('figure') && $('figcaption', im.closest('figure'))) ? $('figcaption', im.closest('figure')).textContent : im.alt }));
+      imgs.forEach((im, i) => { im.tabIndex = 0; im.setAttribute('role', 'button'); im.style.cursor = 'zoom-in';
+        im.addEventListener('click', () => open(list, i)); im.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(list, i); } }); });
+    });
+  }
 })();

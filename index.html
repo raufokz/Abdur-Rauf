@@ -203,12 +203,15 @@
 <main id="main">
 
 <!-- ============ HERO ============ -->
-<section class="hero" id="top">
+<section class="hero fx-host" id="top" data-sparkle>
+  <canvas class="fx-particles" data-particles aria-hidden="true"></canvas>
   <h1 class="hero-title reveal">
     I build web apps,<br>
     <span class="soft">automate the ops &amp; ship it live.</span>
   </h1>
   <p class="hero-sub reveal">Full Stack Developer, Technical Ops Lead at AESYRIX &amp; SEO/GEO specialist, plus remote real estate support for U.S. Realtors: websites, CRM &amp; automation, email and text follow-up, social media, Meta Ads, AI listing videos and lead generation.</p>
+
+  <p class="typed-line">I'm a <b data-typed="Full Stack Developer|Technical Ops Lead|Real Estate VA|Automation builder|SEO &amp; GEO specialist"></b><span class="caret" aria-hidden="true"></span></p>
 
   <div class="stage" id="stage">
     <img class="hero-avatar" src="assets/images/my-images/avatar-cartoon.webp" alt="Cartoon portrait of Abdur Rauf with a laptop and a house" width="150" height="150" decoding="async">
@@ -232,11 +235,20 @@
   <div class="hero-meta reveal">
     <span class="status"><i></i> Available for freelance &amp; remote roles</span>
     <div class="hero-cta">
-      <a class="btn btn-accent" href="for-realtors.html">I'm a Realtor →</a>
-      <a class="btn btn-ink" href="#work">See the work</a>
+      <a class="btn btn-accent" data-magnet href="for-realtors.html">I'm a Realtor →</a>
+      <a class="btn btn-ink" data-magnet href="#work">See the work</a>
       <a class="btn btn-ghost" href="hire-me.html">Hire me</a>
       <a class="btn btn-ghost" href="assets/doc/pdf/AbdurRauf.pdf" target="_blank" rel="noopener">Download CV ↓</a>
     </div>
+  </div>
+
+  <div class="hero-ribbon" data-lightbox aria-label="Photos of Abdur Rauf">
+    <figure style="--r:-5deg"><img src="assets/images/my-images/about-2.webp" srcset="assets/images/my-images/about-2-400.webp 400w, assets/images/my-images/about-2.webp 720w" sizes="110px" alt="Portrait of Abdur Rauf in a black kurta" width="720" height="720" loading="lazy" decoding="async"></figure>
+    <figure style="--r:3deg"><img src="assets/images/my-images/about-4.webp" srcset="assets/images/my-images/about-4-400.webp 400w, assets/images/my-images/about-4.webp 720w" sizes="110px" alt="Abdur Rauf in sunglasses by a turquoise lake" width="720" height="720" loading="lazy" decoding="async"></figure>
+    <figure style="--r:-2deg"><img src="assets/images/my-images/about-3.webp" srcset="assets/images/my-images/about-3-400.webp 400w, assets/images/my-images/about-3.webp 720w" sizes="110px" alt="Abdur Rauf in a red checked shirt against a blue sky" width="720" height="863" loading="lazy" decoding="async"></figure>
+    <figure style="--r:5deg"><img src="assets/images/my-images/about-5.webp" srcset="assets/images/my-images/about-5-400.webp 400w, assets/images/my-images/about-5.webp 640w" sizes="110px" alt="Abdur Rauf wearing a cap that reads Orakzai" width="640" height="1079" loading="lazy" decoding="async"></figure>
+    <figure style="--r:-4deg"><img src="assets/images/my-images/about-1.webp" srcset="assets/images/my-images/about-1-400.webp 400w, assets/images/my-images/about-1.webp 720w" sizes="110px" alt="Abdur Rauf outdoors by a lake, wearing a denim jacket" width="720" height="925" loading="lazy" decoding="async"></figure>
+    <a class="ribbon-more" href="about.html">Meet the person<br>behind the screen →</a>
   </div>
 </section>
 
@@ -250,6 +262,8 @@
   </p>
 </section>
 
+
+<div class="fx-marquee" aria-hidden="true"><div><span>Laravel</span><span>React</span><span>WordPress</span><span>Angular</span><span>MySQL</span><span>GoHighLevel</span><span>Technical SEO</span><span>GEO content</span><span>Meta Ads</span><span>AI listing videos</span><span>CRM automation</span><span>Realtor websites</span><span>Laravel</span><span>React</span><span>WordPress</span><span>Angular</span><span>MySQL</span><span>GoHighLevel</span><span>Technical SEO</span><span>GEO content</span><span>Meta Ads</span><span>AI listing videos</span><span>CRM automation</span><span>Realtor websites</span></div></div>
 
 <!-- ============ ABOUT ============ -->
 <section class="section" id="about">
@@ -270,8 +284,15 @@
         <li>Business questions before feature lists</li>
       </ul>
     </div>
+    <div class="about-side">
+    <div class="photo-stack" data-parallax="0.04" data-confetti title="Click for confetti">
+      <figure class="ps-a"><img src="assets/images/my-images/about-2.webp" srcset="assets/images/my-images/about-2-400.webp 400w, assets/images/my-images/about-2.webp 720w" sizes="240px" alt="Portrait of Abdur Rauf in a black kurta" width="720" height="720" loading="lazy" decoding="async"></figure>
+      <figure class="ps-b"><img src="assets/images/my-images/about-3.webp" srcset="assets/images/my-images/about-3-400.webp 400w, assets/images/my-images/about-3.webp 720w" sizes="240px" alt="Abdur Rauf in a red checked shirt against a blue sky" width="720" height="863" loading="lazy" decoding="async"></figure>
+      <figure class="ps-c"><img src="assets/images/my-images/about-4.webp" srcset="assets/images/my-images/about-4-400.webp 400w, assets/images/my-images/about-4.webp 720w" sizes="260px" alt="Abdur Rauf in sunglasses by a turquoise lake" width="720" height="720" loading="lazy" decoding="async"></figure>
+      <span class="ps-badge b1">☕ Chai powered</span><span class="ps-badge b2">🏠 Real estate ops</span>
+    </div>
     <aside class="facts reveal" aria-label="Quick facts">
-      <div class="facts-head"><img src="assets/images/my-images/profile.webp" alt="Abdur Rauf" width="64" height="64" loading="lazy"><div><b>Abdur Rauf</b><span>Tech Ops Team Lead · AESYRIX</span></div></div>
+      <div class="facts-head"><img src="assets/images/my-images/about-2-400.webp" alt="Abdur Rauf" width="64" height="64" loading="lazy"><div><b>Abdur Rauf</b><span>Tech Ops Team Lead · AESYRIX</span></div></div>
       <dl>
         <div><dt>Location</dt><dd>Rawalpindi, Pakistan</dd></div>
         <div><dt>Experience</dt><dd>Coding since 2023</dd></div>
@@ -282,6 +303,23 @@
       </dl>
       <p class="facts-note">Every professional skill I have is self-taught, then proven on client work.</p>
     </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="section" id="gallery">
+  <div class="sec-head reveal">
+    <span class="kicker">Behind the screen</span>
+    <h2>The person who<br><span class="soft">answers your messages.</span></h2>
+    <p class="lead">Swipe the strip. Tap a photo to enlarge it.</p>
+  </div>
+  <div class="gallery" data-lightbox tabindex="0" aria-label="Photo gallery, scroll sideways">
+    <figure class="polaroid reveal"><div class="pi"><img src="assets/images/my-images/about-1.webp" srcset="assets/images/my-images/about-1-400.webp 400w, assets/images/my-images/about-1.webp 720w" sizes="280px" alt="Abdur Rauf outdoors by a lake, wearing a denim jacket" width="720" height="925" loading="lazy" decoding="async" data-full="assets/images/my-images/about-1-lg.webp"></div><figcaption>Offline mode</figcaption></figure>
+    <figure class="polaroid reveal"><div class="pi"><img src="assets/images/my-images/about-2.webp" srcset="assets/images/my-images/about-2-400.webp 400w, assets/images/my-images/about-2.webp 720w" sizes="280px" alt="Portrait of Abdur Rauf in a black kurta" width="720" height="720" loading="lazy" decoding="async" data-full="assets/images/my-images/about-2-lg.webp"></div><figcaption>Focused</figcaption></figure>
+    <figure class="polaroid reveal"><div class="pi"><img src="assets/images/my-images/about-3.webp" srcset="assets/images/my-images/about-3-400.webp 400w, assets/images/my-images/about-3.webp 720w" sizes="280px" alt="Abdur Rauf in a red checked shirt against a blue sky" width="720" height="863" loading="lazy" decoding="async" data-full="assets/images/my-images/about-3-lg.webp"></div><figcaption>Sky's the limit</figcaption></figure>
+    <figure class="polaroid reveal"><div class="pi"><img src="assets/images/my-images/about-4.webp" srcset="assets/images/my-images/about-4-400.webp 400w, assets/images/my-images/about-4.webp 720w" sizes="280px" alt="Abdur Rauf in sunglasses by a turquoise lake" width="720" height="720" loading="lazy" decoding="async" data-full="assets/images/my-images/about-4-lg.webp"></div><figcaption>Recharge</figcaption></figure>
+    <figure class="polaroid reveal"><div class="pi"><img src="assets/images/my-images/about-5.webp" srcset="assets/images/my-images/about-5-400.webp 400w, assets/images/my-images/about-5.webp 640w" sizes="280px" alt="Abdur Rauf wearing a cap that reads Orakzai" width="640" height="1079" loading="lazy" decoding="async" data-full="assets/images/my-images/about-5-lg.webp"></div><figcaption>Orakzai</figcaption></figure>
   </div>
 </section>
 
@@ -700,16 +738,26 @@
     <p class="hold-msg mono" id="holdMsg" aria-live="polite">waiting for input…</p>
   </div>
   <div class="confetti" id="confetti" aria-hidden="true"></div>
+
+  <div class="lg reveal" id="leadGame" data-cta="pricing.html#trial">
+    <div><span class="kicker">Bonus round</span><h2>Catch the leads.</h2><p>Real leads should never hit the floor. You have 30 seconds. Tap the houses, calls and messages. Avoid the bugs and fires.</p>
+    <div class="lg-stats"><span><b data-lg-score>0</b>Score</span><span><b data-lg-time>30</b>Seconds</span><span><b data-lg-best>0</b>Best</span></div>
+    <button class="btn btn-ink btn-lg" type="button" data-lg-start>Start game</button><p class="lg-msg" data-lg-msg aria-live="polite">Catch 🏠 📞 💬 📧, avoid 🐞 🔥</p>
+    <p style="font-size:14px">More games: <a href="https://shootergame-raufokz.netlify.app" target="_blank" rel="noopener">Shooter Game ↗</a> · <a href="https://quiz-by-rauf.vercel.app/home" target="_blank" rel="noopener">Quiz By Rauf ↗</a></p></div>
+    <div class="lg-arena" role="group" aria-label="Game area"><span class="lg-hint">Press start</span></div>
+  </div>
 </section>
 
 <!-- ============ CONTACT ============ -->
-<section class="contact" id="contact">
+<section class="contact fx-host" id="contact">
+  <canvas class="fx-particles" data-particles data-color="255,255,255" aria-hidden="true"></canvas>
   <div class="contact-inner">
     <span class="kicker light">13, Contact</span>
     <h2 class="big reveal">Got a project?<br><span class="soft">Let's ship it.</span></h2>
 
     <div class="contact-grid">
       <div class="contact-links reveal">
+        <div class="contact-photo" data-confetti title="Say hi"><img src="assets/images/my-images/about-5.webp" srcset="assets/images/my-images/about-5-400.webp 400w, assets/images/my-images/about-5.webp 640w" sizes="96px" alt="Abdur Rauf wearing a cap that reads Orakzai" width="640" height="1079" loading="lazy" decoding="async"><span>Usually replies within one business day</span></div>
         <button class="mail-big" type="button" data-copy="rauforakzai10@gmail.com">rauforakzai10@gmail.com <span>Copy</span></button>
         <a class="c-link" href="https://wa.me/923701913453?text=Hi%20Abdur%2C%20I%27d%20like%20to%20discuss%20a%20project" target="_blank" rel="noopener">WhatsApp <span>+92 370 1913453 ↗</span></a>
         <a class="c-link" href="https://www.linkedin.com/in/abdur-rauf-orakzai" target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
