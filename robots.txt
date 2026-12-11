@@ -1,12 +1,24 @@
-# robots.txt — Abdur Rauf Portfolio
-# https://raufokz.github.io/Abdur-Rauf/
-
+# robots.txt — Abdur Rauf
 User-agent: *
 Allow: /
-
-# Search engines need CSS, JS and images to render pages correctly.
 Allow: /css/
 Allow: /js/
 Allow: /assets/
+
+# AI search & answer engines are welcome to read and cite public pages
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Applebot-Extended
+Allow: /
 
 Sitemap: https://raufokz.github.io/Abdur-Rauf/sitemap.xml

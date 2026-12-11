@@ -8,20 +8,40 @@ Live: <https://raufokz.github.io/Abdur-Rauf/>
 ## Structure
 
 ```
-index.html                    Main profile page (all sections, server-rendered)
-404.html                      Not-found page
-sitemap.html                  Human-readable page index
-sitemap.xml / robots.txt      Search engine files
-
-css/site.css                  Design system (light + dark, no framework)
-js/site.js                    Progressive enhancement only
-
-services/                     Service landing pages (one per core service)
+index.html                    Homepage (hand-written, "studio" design)
+for-realtors.html             Hub for U.S. Realtors (services, trial offer, FAQ)
+for/                          Niche pages: Houston, teams, investors, new agents
+services/                     11 realtor service pages + 8 development/ops pages + index
+projects/index.html           "Show all" projects page (filter + live search)
+blog/                         Guides for Realtors (SEO, GEO/AEO, CRM, outreach...)
 case-studies/                 Long-form project write-ups
+pricing.html  contact.html  about.html  hire-me.html  thank-you.html
+free-realtor-website-audit.html  realtor-website-demo.html
+sitemap.html  sitemap.xml  robots.txt  llms.txt
+
+css/studio.css                Design system (homepage + all pages)
+css/pages.css                 Inner-page layer (loaded after studio.css)
+css/home-extra.css            Homepage-only additions (slider, offer band)
+js/studio.js                  Homepage script
+js/ui.js                      Inner-page script (menu, reveal, slider, filters, lead form)
+js/slider.js                  Homepage projects slider
+tools/                        Page generator + QA (not deployed logic)
 assets/                       Images, CV PDF, icons
 ```
 
-Static HTML, CSS and JavaScript. No build step — edit and commit.
+The site is static HTML, CSS and JavaScript and is served as-is (no build step
+in production). Most inner pages are *generated* by a small Python script and
+the output is committed:
+
+```
+python3 tools/build_site.py     # regenerate pages, sitemap.xml, robots.txt, llms.txt
+python3 tools/check_site.py     # links, anchors, JSON-LD, titles, h1, canonicals
+python3 -m http.server 5510     # preview
+```
+
+Content lives in `tools/data_services.py` (services), `tools/data_blog.py`
+(guides), `tools/content/projects.json` (projects) and `tools/pages_extra.py`
+(hub pages). `index.html` is edited by hand.
 
 ## Principles this site is built on
 
@@ -30,20 +50,23 @@ Static HTML, CSS and JavaScript. No build step — edit and commit.
 2. **No unverifiable claims.** No ratings, client counts, revenue figures or
    percentage improvements are published unless they can be evidenced. Places
    where real data belongs are marked with a visible `.todo` / `.note` block.
-3. **Every page targets one topic.** Service and case study pages exist so the
+3. **Every page targets one topic** (see `docs/seo-keyword-map.md`). Service and case study pages exist so the
    site has more than a single URL competing for search traffic.
 4. **Performance is a feature.** No icon fonts, no CDN scripts in the critical
    path, one web font, inline SVG icons, WebP images.
 
 ## Editing
 
-- **Add a project** — copy an `<article class="proj-card">` or `<article class="mini">`
-  block in the Projects section of `index.html`.
-- **Add a service page** — copy an existing file in `services/`, update the
-  `<title>`, meta description, canonical URL and JSON-LD, then link it from
-  `index.html`, `services/index.html`, the footer and `sitemap.xml`.
-- **Change colours** — edit the custom properties at the top of `css/site.css`.
-  Light values sit on `:root`; dark values are repeated in the two dark blocks.
+- **Add a project** — add an entry to `tools/content/projects.json`
+  (`name, cat, t[], img, link, tech[], desc`) and run the build. It appears on
+  the projects page; add its name to `FEATURED` in `tools/build_site.py` for
+  the homepage slider (then paste the regenerated slider into `index.html`).
+- **Add a service / guide** — add an entry to `tools/data_services.py` or
+  `tools/data_blog.py` and run the build. Sitemap, nav and footer update automatically.
+- **Leads** — every form posts to Formspree (`xaqzrjow`) with a honeypot, consent,
+  UTM and page URL fields; successful submits show an on-page confirmation and
+  fire a GA4 `generate_lead` event. Check the Formspree dashboard once after deploying.
+- **Change colours** — edit the custom properties at the top of `css/studio.css`.
 
 ## Outstanding items
 
