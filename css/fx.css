@@ -12,19 +12,19 @@
 .typed-line .caret { display: inline-block; width: 2px; height: 1em; background: var(--accent); margin-left: 3px; vertical-align: -.12em; animation: caret 1s steps(2) infinite; }
 @keyframes caret { 50% { opacity: 0; } }
 
-/* fanned photo stack */
-.photo-stack { position: relative; width: min(100%, 430px); aspect-ratio: 4 / 4.6; margin: 0 auto; transform: translateY(var(--py, 0)); }
-.photo-stack figure { position: absolute; margin: 0; width: 66%; border: 1.5px solid var(--ink); border-radius: 22px; overflow: hidden; background: #fff; box-shadow: 0 7px 0 var(--ink), 0 30px 50px -28px rgba(0,0,0,.45); transition: transform .6s var(--spring), z-index 0s; }
-.photo-stack img { display: block; width: 100%; height: 100%; object-fit: cover; aspect-ratio: 1; }
-.photo-stack .ps-a { left: 0; top: 7%; transform: rotate(-8deg); z-index: 1; }
-.photo-stack .ps-b { right: 0; top: 0; transform: rotate(7deg); z-index: 2; }
-.photo-stack .ps-c { left: 17%; top: 22%; transform: rotate(-1.5deg); z-index: 3; width: 68%; }
-.photo-stack:hover .ps-a { transform: rotate(-13deg) translateX(-14px); }
-.photo-stack:hover .ps-b { transform: rotate(12deg) translateX(14px); }
-.photo-stack:hover .ps-c { transform: rotate(0) scale(1.03); }
-.photo-stack .ps-badge { position: absolute; z-index: 5; background: #fff; border: 1.5px solid var(--ink); border-radius: 999px; padding: 7px 14px; font: 600 13px var(--body); box-shadow: 0 3px 0 var(--ink); display: flex; gap: 6px; align-items: center; animation: floaty 5s ease-in-out infinite; }
-.photo-stack .ps-badge.b1 { left: -4%; bottom: 14%; }
-.photo-stack .ps-badge.b2 { right: -3%; bottom: 3%; animation-delay: -2s; background: var(--yellow); }
+/* photo collage: one large portrait + two smaller, no overlap of faces */
+.photo-stack { position: relative; width: min(100%, 430px); aspect-ratio: 1 / 1.08; margin: 0 auto; transform: translateY(var(--py, 0)); }
+.photo-stack figure { position: absolute; margin: 0; border: 1.5px solid var(--ink); border-radius: 20px; overflow: hidden; background: #fff; box-shadow: 0 6px 0 var(--ink), 0 26px 40px -26px rgba(0,0,0,.45); transition: transform .6s var(--spring), box-shadow .3s; }
+.photo-stack img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
+.photo-stack .ps-c { left: 0; top: 5%; width: 61%; height: 82%; transform: rotate(-2.5deg); z-index: 2; }
+.photo-stack .ps-b { right: 0; top: 0; width: 35%; height: 41%; transform: rotate(4deg); z-index: 3; }
+.photo-stack .ps-a { right: 2%; top: 46%; width: 35%; height: 41%; transform: rotate(-3deg); z-index: 3; }
+.photo-stack:hover .ps-c { transform: rotate(0) scale(1.02); }
+.photo-stack:hover .ps-b { transform: rotate(8deg) translateY(-6px); }
+.photo-stack:hover .ps-a { transform: rotate(-7deg) translateY(6px); }
+.photo-stack .ps-badge { position: absolute; z-index: 5; background: #fff; border: 1.5px solid var(--ink); border-radius: 999px; padding: 7px 14px; font: 600 13px var(--body); box-shadow: 0 3px 0 var(--ink); display: flex; gap: 6px; align-items: center; white-space: nowrap; animation: floaty 5s ease-in-out infinite; }
+.photo-stack .ps-badge.b1 { left: 2%; bottom: 1%; }
+.photo-stack .ps-badge.b2 { right: 0; bottom: 4%; animation-delay: -2s; background: var(--yellow); }
 @keyframes floaty { 50% { transform: translateY(-9px) rotate(1.5deg); } }
 
 /* marquee */
@@ -36,9 +36,9 @@
 @keyframes marq { to { transform: translateX(-50%); } }
 
 /* polaroid gallery */
-.gallery { display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 26px 6px 40px; scrollbar-width: none; margin: 0 -6px; }
+.gallery { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 26px 8px 40px; scrollbar-width: none; margin: 0 -8px; justify-content: safe center; }
 .gallery::-webkit-scrollbar { display: none; }
-.polaroid { flex: 0 0 min(280px, 74vw); scroll-snap-align: center; background: #fff; border: 1.5px solid var(--ink); border-radius: 16px; padding: 12px 12px 16px; box-shadow: 0 6px 0 var(--ink); transition: transform .5s var(--spring), box-shadow .3s; transform: rotate(var(--r, 0deg)); }
+.polaroid { margin: 0; flex: 0 0 min(206px, 62vw); scroll-snap-align: center; background: #fff; border: 1.5px solid var(--ink); border-radius: 16px; padding: 12px 12px 16px; box-shadow: 0 6px 0 var(--ink); transition: transform .5s var(--spring), box-shadow .3s; transform: rotate(var(--r, 0deg)); }
 .polaroid:nth-child(odd) { --r: -2.2deg; } .polaroid:nth-child(even) { --r: 2deg; margin-top: 18px; }
 .polaroid:hover { transform: rotate(0) translateY(-10px) scale(1.03); box-shadow: 0 14px 0 var(--ink); }
 .polaroid .pi { aspect-ratio: 4 / 5; overflow: hidden; border-radius: 8px; background: var(--tile); }
@@ -47,7 +47,7 @@
 .polaroid figcaption { font: 400 24px/1.1 var(--hand, "Caveat", cursive); padding: 12px 4px 0; text-align: center; }
 
 /* timeline with progress line */
-.tl { --p: 0%; position: relative; max-width: 860px; margin: 0 auto; padding-left: 40px; }
+.tl { --p: 0%; position: relative; max-width: 820px; margin: 0; padding-left: 40px; }
 .tl::before { content: ""; position: absolute; left: 13px; top: 6px; bottom: 6px; width: 3px; border-radius: 3px; background: var(--line); }
 .tl::after { content: ""; position: absolute; left: 13px; top: 6px; width: 3px; border-radius: 3px; background: linear-gradient(var(--accent), #ffb347); height: var(--p); max-height: calc(100% - 12px); transition: height .15s linear; }
 .tl-item { position: relative; padding: 0 0 34px; }
@@ -59,7 +59,7 @@
 /* flip cards */
 .flips { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
 .flip { perspective: 900px; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; font: inherit; color: inherit; height: 210px; }
-.flip-in { position: relative; width: 100%; height: 100%; transition: transform .7s var(--spring); transform-style: preserve-3d; }
+.flip-in { display: block; position: relative; width: 100%; height: 100%; transition: transform .7s var(--spring); transform-style: preserve-3d; }
 .flip:hover .flip-in, .flip:focus-visible .flip-in, .flip.is-flipped .flip-in { transform: rotateY(180deg); }
 .flip-f, .flip-b { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border: 1.5px solid var(--ink); border-radius: 22px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 5px 0 var(--ink); }
 .flip-f { background: var(--bg, var(--tile)); }
@@ -144,3 +144,17 @@ body.lb-open { overflow: hidden; }
 .contact-photo { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
 .contact-photo img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; object-position: top; border: 2px solid #fff; box-shadow: 0 0 0 4px var(--accent); animation: floaty 5s ease-in-out infinite; cursor: pointer; }
 .contact-photo span { font: 500 13px var(--mono); color: #cfcabd; text-transform: uppercase; letter-spacing: .04em; max-width: 190px; }
+
+/* story: timeline + sticky photo */
+.tl-split { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); align-items: start; }
+.tl-photo { position: sticky; top: 100px; margin: 0; max-width: 330px; justify-self: center; background: #fff; border: 1.5px solid var(--ink); border-radius: 18px; padding: 12px 12px 16px; box-shadow: 0 7px 0 var(--ink); transform: rotate(2.5deg); transition: transform .5s var(--spring); cursor: pointer; }
+.tl-photo:hover { transform: rotate(0) scale(1.02); }
+.tl-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; border-radius: 10px; }
+.tl-photo figcaption { font: 400 23px/1.15 var(--hand, "Caveat", cursive); text-align: center; padding: 12px 6px 0; }
+@media (max-width: 860px) { .tl-split { grid-template-columns: 1fr; } .tl-photo { position: static; order: -1; max-width: 260px; } }
+
+/* single framed photo for hero asides */
+.hero-photo { width: min(100%, 400px); margin: 0 auto; background: #fff; border: 1.5px solid var(--ink); border-radius: 24px; padding: 12px; box-shadow: 0 7px 0 var(--ink), 0 30px 50px -30px rgba(0,0,0,.4); transform: rotate(2deg); transition: transform .5s var(--spring); cursor: pointer; }
+.hero-photo:hover { transform: rotate(0) translateY(-4px); }
+.hero-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1.1; object-fit: cover; object-position: 50% 15%; border-radius: 14px; }
+.hero-photo .hp-tag { display: block; text-align: center; font: 600 14px var(--body); padding: 12px 6px 4px; color: var(--ink-2); }
