@@ -202,4 +202,51 @@
         im.addEventListener('click', () => open(list, i)); im.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(list, i); } }); });
     });
   }
+
+  /* ---------- go-live checklist ---------- */
+  $$('[data-ship]').forEach((box) => {
+    const btn = $('[data-ship-run]', box), msg = $('.ship-msg', box), lis = $$('li', box); let busy = false;
+    btn.addEventListener('click', () => {
+      if (busy) return; busy = true; box.classList.remove('live'); lis.forEach((l) => l.classList.remove('ok')); btn.textContent = 'Checking...'; msg.textContent = 'Running the checks...';
+      lis.forEach((l, i) => setTimeout(() => { l.classList.add('ok'); if (i === lis.length - 1) {
+        box.classList.add('live'); msg.textContent = 'Live. Backup saved, forms tested, speed checked.'; btn.textContent = 'Run again'; busy = false;
+        const r = btn.getBoundingClientRect(); confetti(r.left + r.width / 2, r.top, 90);
+      } }, reduce ? 0 : 450 * (i + 1)));
+    });
+  });
+
+  /* ---------- desk: draggable tool chips ---------- */
+  $$('[data-desk]').forEach((desk) => {
+    const board = $('[data-desk-board]', desk), chips = $$('.dchip', board), tip = $('[data-desk-tip]', desk);
+    const place = (mode) => {
+      const W = board.clientWidth, H = board.clientHeight; let x = 16, y = 16, rowH = 0;
+      chips.forEach((c) => {
+        const w = c.offsetWidth, h = c.offsetHeight;
+        if (mode === 'tidy') { if (x + w > W - 16) { x = 16; y += rowH + 14; rowH = 0; } c.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(0deg)'; x += w + 12; rowH = Math.max(rowH, h); c._p = { x: x - w - 12, y }; }
+        else { const px = Math.random() * Math.max(10, W - w - 10), py = Math.random() * Math.max(10, H - h - 10); c.style.transform = 'translate(' + px + 'px,' + py + 'px) rotate(' + (Math.random() * 16 - 8).toFixed(1) + 'deg)'; c._p = { x: px, y: py }; }
+      });
+      if (mode === 'tidy') { board.style.minHeight = Math.max(360, y + rowH + 40) + 'px'; }
+    };
+    const settle = () => place('tidy'); settle(); addEventListener('resize', settle); if (document.fonts && document.fonts.ready) document.fonts.ready.then(settle);
+    $('[data-desk-tidy]', desk).addEventListener('click', settle);
+    $('[data-desk-mess]', desk).addEventListener('click', () => { board.style.minHeight = '420px'; place('mess'); confetti(innerWidth / 2, innerHeight / 2, 30); });
+    chips.forEach((c) => {
+      const say = () => { tip.textContent = c.dataset.tip; };
+      c.addEventListener('mouseenter', say); c.addEventListener('focus', say);
+      let sx = 0, sy = 0, ox = 0, oy = 0, moved = false;
+      c.addEventListener('pointerdown', (e) => { c.setPointerCapture(e.pointerId); c.classList.add('drag'); sx = e.clientX; sy = e.clientY; ox = c._p.x; oy = c._p.y; moved = false; say(); });
+      c.addEventListener('pointermove', (e) => { if (!c.classList.contains('drag')) return; moved = true;
+        const nx = Math.min(Math.max(0, ox + e.clientX - sx), board.clientWidth - c.offsetWidth), ny = Math.min(Math.max(0, oy + e.clientY - sy), board.clientHeight - c.offsetHeight);
+        c._p = { x: nx, y: ny }; c.style.transform = 'translate(' + nx + 'px,' + ny + 'px) rotate(0deg)'; });
+      const up = () => { c.classList.remove('drag'); }; c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
+    });
+  });
+
+  /* ---------- locked work (fun password box) ---------- */
+  $$('[data-lock]').forEach((box) => {
+    const form = $('form', box), input = $('input', box), msg = $('.lock-msg', box); let tries = 0;
+    const lines = ['Nice try. That is not it.', 'Close. Not close enough.', 'Hint: it is not 1234.', 'Okay, okay. Just email me and I will send the walkthrough.'];
+    form.addEventListener('submit', (e) => { e.preventDefault(); msg.textContent = lines[Math.min(tries, lines.length - 1)]; tries++; input.value = '';
+      box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake'); });
+  });
 })();
