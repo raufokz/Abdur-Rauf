@@ -479,3 +479,20 @@ a.mail-pill { text-decoration: none; }
 .bento-re .fcard:nth-child(10), .bento-re .fcard:nth-child(11) { grid-column: span 3; }
 @media (max-width: 1080px) { .bento-re .fcard:nth-child(n) { grid-column: auto; grid-row: auto; } .bento-re .fcard:nth-child(1) { grid-column: 1 / -1; } }
 .legacy-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+
+/* animated image/mountain icon (games & fun projects) */
+.ico-mtn { vertical-align: -4px; margin-right: 4px; flex: none; }
+.ico-mtn .sun { transform-origin: 16px 19px; animation: icoSun 3.2s ease-in-out infinite; }
+.ico-mtn .mtn { stroke-dasharray: 60; stroke-dashoffset: 0; animation: icoMtn 4s ease-in-out infinite; }
+@keyframes icoSun { 50% { transform: translateY(-2px) scale(1.15); } }
+@keyframes icoMtn { 0% { stroke-dashoffset: 60; } 35%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -60; } }
+.filter:hover .ico-mtn, .card:hover .ico-mtn { color: var(--accent); }
+.fun-badge { position: absolute; top: 14px; left: 14px; z-index: 2; display: inline-flex; align-items: center; gap: 2px; background: var(--yellow); color: var(--ink); border: 1.5px solid var(--ink); font: 500 11px var(--mono); padding: 5px 10px; border-radius: 999px; text-transform: uppercase; letter-spacing: .04em; }
+@media (prefers-reduced-motion: reduce) { .ico-mtn .sun, .ico-mtn .mtn { animation: none; } }
+
+/* client site screenshot figure */
+.shot-fig { display: block; text-decoration: none; color: inherit; margin: 0 0 22px; border: 1.5px solid var(--ink); border-radius: 22px; overflow: hidden; background: #fff; box-shadow: 0 5px 0 var(--ink); transition: transform .35s var(--spring); }
+.shot-fig:hover { transform: translateY(-4px); }
+.shot-fig img { display: block; width: 100%; height: auto; }
+.shot-fig figcaption { padding: 12px 16px; font-size: 14px; color: var(--muted); border-top: 1.5px solid var(--line); }
+.shot-fig figcaption b { color: var(--ink); }

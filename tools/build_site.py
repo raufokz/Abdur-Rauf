@@ -80,16 +80,25 @@ def legacy_page(name, path, active, crumb_mid, form_service, side_links):
     return d
 
 # ------------------------------------------------------------------ projects
+FUN_PROJECTS = {"Shooter Game", "Quiz By Rauf"}
+# Animated "image / mountain" icon (inline SVG, wired-outline style, CSS-animated; no external request).
+ICON_IMG = ('<svg class="ico-mtn" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" '
+            'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="9" width="36" height="30" rx="4"/>'
+            '<circle class="sun" cx="16" cy="19" r="3.2"/><path class="mtn" d="M6 35l11-11 8 8 6-6 11 11"/></svg>')
+
 def project_list():
     ps = load("projects")
     extra = [
-        dict(name="Veronica Medellin — HomeSmart Houston", cat="Realtor website · Houston, TX", t=["realestate"], img="assets/images/projects/placeholder.svg", logo=True,
+        dict(name="Veronica Medellin — HomeSmart Houston", cat="Realtor website · Houston, TX", t=["realestate"], img="assets/images/projects/shots/veronica-medellin.webp", shot_alt="Homepage of veronicasellshouston.com: bilingual Realtor, HomeSmart, Houston",
              link=VERONICA, tech=["Realtor website", "Listing promotion", "AI videos"],
              desc="Ongoing website development and improvements, listing promotion and AI-assisted property videos for Houston Realtor Veronica Medellin."),
         dict(name="Domestic Real Estate", cat="Real estate marketplace · USA", t=["realestate"], img="assets/images/projects/domestic-real-estate-logo.webp", logo=True,
              link="case-studies/domestic-real-estate.html", caseStudy=True, tech=["Listings", "Search", "Lead capture"],
              desc="U.S. real estate marketplace with listings, search and separate journeys for buyers, sellers and investors, wired into lead follow-up."),
     ]
+    for p in ps:
+        if p["name"] in FUN_PROJECTS:
+            p["t"] = p["t"] + ["fun"]; p["fun"] = True
     return extra + ps
 
 FEATURED = ["Veronica Medellin — HomeSmart Houston", "Domestic Real Estate", "OmniReferral", "iProply", "LeadVault", "DealsDown", "Relowcaters", "Leadiums", "TenantFlow", "PakFix.pk", "Aesyrix", "MRLink"]
@@ -106,8 +115,8 @@ def project_card(p, depth, slide=False):
     arrow = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
     rel = ' target="_blank" rel="noopener"' if ext else ""
     return f"""<a class="{cls}" href="{href}"{rel} data-tags="{' '.join(p['t'])}" data-text="{esc(text)}">
-  {'<span class="badge-case">Case study</span>' if p.get('caseStudy') else ''}
-  <div class="{media}"><img src="{P}{p['img']}" alt="{esc(p['name'])} — {esc(p['cat'])}" loading="lazy" decoding="async" width="640" height="400"></div>
+  {'<span class="badge-case">Case study</span>' if p.get('caseStudy') else ''}{('<span class="fun-badge">' + ICON_IMG + ' Game / fun</span>') if p.get('fun') else ''}
+  <div class="{media}"><img src="{P}{p['img']}" alt="{esc(p.get('shot_alt') or (p['name'] + ' — ' + p['cat']))}" loading="lazy" decoding="async" width="640" height="400"></div>
   <div class="card-body"><div class="card-top"><span class="card-cat">{esc(p['cat'])}</span><span class="card-arrow">{arrow}</span></div>
   <h3>{esc(p['name'])}</h3><p>{esc(p['desc'])}</p><div class="chips">{chips}</div></div></a>"""
 
@@ -134,8 +143,8 @@ def build_projects():
     P = pre(1)
     cnt = lambda t: sum(1 for p in ps if t in p["t"])
     filters = [("all", "All", len(ps)), ("realestate", "Real estate", cnt("realestate")), ("php", "Laravel / PHP", cnt("php")),
-               ("wordpress", "WordPress", cnt("wordpress")), ("js", "React / Angular / JS", cnt("js")), ("business", "Business & travel", cnt("business"))]
-    fb = "".join(f'<button class="filter{" is-on" if k == "all" else ""}" type="button" data-filter="{k}">{t} <sup>{n}</sup></button>' for k, t, n in filters)
+               ("wordpress", "WordPress", cnt("wordpress")), ("js", "React / Angular / JS", cnt("js")), ("business", "Business & travel", cnt("business")), ("fun", "Games & fun", cnt("fun"))]
+    fb = "".join(f'<button class="filter{" is-on" if k == "all" else ""}" type="button" data-filter="{k}">{ICON_IMG if k == "fun" else ""}{t} <sup>{n}</sup></button>' for k, t, n in filters)
     cards = "\n".join(project_card(p, 1) for p in ps)
     path = "projects/index.html"; u = url_of(path)
     title = "Projects & Portfolio — Real Estate Websites, Lead Platforms & Web Apps | Abdur Rauf"
@@ -385,6 +394,15 @@ def build_legacy():
     legacy_page("hire-remote-developer", "hire-remote-developer.html", "about", [], "Job / hiring enquiry", [("Open roles & CV", "hire-me.html"), ("Projects", "projects/"), ("Pricing", "pricing.html"), ("About me", "about.html")])
     reg("hire-remote-developer.html", "Hire a remote developer", "Company", "0.8", "monthly")
 
+def patch_home():
+    """Keep the homepage projects slider in sync with projects.json (index.html is otherwise hand-edited)."""
+    p = os.path.join(ROOT, "index.html")
+    h = open(p, encoding="utf-8").read()
+    new = home_slider_html(0)
+    h2, n = re.subn(r'<div class="slider" data-slider>.*?<div class="more-wrap">.*?</div>', lambda m: new, h, count=1, flags=re.S)
+    if n and h2 != h:
+        open(p, "w", encoding="utf-8").write(h2)
+
 if __name__ == "__main__":
     build_projects()
     for s in SERVICES: build_service(s)
@@ -393,4 +411,5 @@ if __name__ == "__main__":
     build_case_index()
     build_legacy()
     X.build_all(PAGES, reg, home_slider_html, project_list)
+    patch_home()
     print(len(WROTE), "files written")
