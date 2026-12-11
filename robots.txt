@@ -1,4 +1,4 @@
-# robots.txt — Abdur Rauf
+# robots.txt, Abdur Rauf
 User-agent: *
 Allow: /
 Allow: /css/

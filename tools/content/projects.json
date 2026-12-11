@@ -32,7 +32,7 @@
    "MySQL",
    "JavaScript"
   ],
-  "desc": "Homes for sale and rent — filter by location, type, buy-or-rent and price, or connect directly with a local agent.",
+  "desc": "Homes for sale and rent, filter by location, type, buy-or-rent and price, or connect directly with a local agent.",
   "caseStudy": true
  },
  {
@@ -112,7 +112,7 @@
    "WHOIS",
    "SSL checks"
   ],
-  "desc": "Website reputation checker — trust ratings, SSL history, WHOIS records and verified reviews before you browse or buy."
+  "desc": "Website reputation checker, trust ratings, SSL history, WHOIS records and verified reviews before you browse or buy."
  },
  {
   "name": "Aesyrix",
@@ -144,7 +144,7 @@
    "PHP",
    "MySQL"
   ],
-  "desc": "Referral platform connecting buyers, sellers and agents — exclusive leads in each agent’s own ZIP codes, under tiered plans."
+  "desc": "Referral platform connecting buyers, sellers and agents, exclusive leads in each agent’s own ZIP codes, under tiered plans."
  },
  {
   "name": "Open Referral Portal",
@@ -238,7 +238,7 @@
    "Blog",
    "UK"
   ],
-  "desc": "London-based travel site — compare flights, read honest flight reviews and destination guides, then call to book."
+  "desc": "London-based travel site, compare flights, read honest flight reviews and destination guides, then call to book."
  },
  {
   "name": "T and T Global Services",
@@ -283,7 +283,7 @@
    "WordPress",
    "PHP"
   ],
-  "desc": "Tech company website with service pages and contact integration — “Built seven times better”."
+  "desc": "Tech company website with service pages and contact integration, “Built seven times better”."
  },
  {
   "name": "TenantFlow",
@@ -299,7 +299,7 @@
    "Dashboard",
    "Role-based"
   ],
-  "desc": "Landlord dashboard — tenants, rent payments, maintenance complaints and property records in one view."
+  "desc": "Landlord dashboard, tenants, rent payments, maintenance complaints and property records in one view."
  },
  {
   "name": "MRLink",

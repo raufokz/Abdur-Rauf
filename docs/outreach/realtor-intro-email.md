@@ -14,7 +14,7 @@ low enough to protect your domain. This is not legal advice.
 - Free listing promotion for one of your properties
 - Remote real estate support for {{first_name}}
 
-## Email 1 — intro
+## Email 1, intro
 
 Hi {{first_name}},
 
@@ -59,25 +59,25 @@ More details: https://raufokz.github.io/Abdur-Rauf/for/free-realtor-profile.html
 
 (Not interested? Reply "no thanks" and I won't email again.)  [add your mailing address]
 
-## Email 2 — follow-up (3–4 days later)
+## Email 2, follow-up (3–4 days later)
 
 Hi {{first_name}},
 
 Quick follow-up in case my note got buried. The Realtor profile on Domestic Real Estate is free and takes a couple of minutes:
 https://www.domesticrealestate.us/realtors/join
 
-If you have a listing you'd like more eyes on, send me the address and photos and I'll promote it free of charge — no strings attached.
+If you have a listing you'd like more eyes on, send me the address and photos and I'll promote it free of charge, no strings attached.
 
 Just reply "Yes" and I'll take care of the rest.
 
 Thanks,
 Abdur
 
-## Email 3 — soft close (about a week later)
+## Email 3, soft close (about a week later)
 
 Hi {{first_name}},
 
-Last note from me. If the timing isn't right, no problem — the free profile offer stays open whenever you want it.
+Last note from me. If the timing isn't right, no problem, the free profile offer stays open whenever you want it.
 
 If it would help to have someone handle follow-ups, listing updates or CRM clean-up, I can start with a one-month trial for a defined scope. Details: https://raufokz.github.io/Abdur-Rauf/pricing.html
 
@@ -86,4 +86,4 @@ Abdur
 
 ## Short version for Facebook / LinkedIn DM
 
-Hi {{first_name}}, I'm Abdur — I built Domestic Real Estate (a Realtor directory) and support Houston Realtor Veronica Medellin remotely. I'd love to add your profile free and promote one of your listings so you can see my work. Want the link?
+Hi {{first_name}}, I'm Abdur, I built Domestic Real Estate (a Realtor directory) and support Houston Realtor Veronica Medellin remotely. I'd love to add your profile free and promote one of your listings so you can see my work. Want the link?

@@ -1,6 +1,6 @@
-# Abdur Rauf — Portfolio
+# Abdur Rauf, Portfolio
 
-Personal portfolio and services site for **Abdur Rauf** — Full Stack Developer and
+Personal portfolio and services site for **Abdur Rauf**, Full Stack Developer and
 Technical Operations Team Lead at AESYRIX, based in Rawalpindi, Pakistan.
 
 Live: <https://raufokz.github.io/Abdur-Rauf/>
@@ -57,28 +57,28 @@ Content lives in `tools/data_services.py` (services), `tools/data_blog.py`
 
 ## Editing
 
-- **Add a project** — add an entry to `tools/content/projects.json`
+- **Add a project**, add an entry to `tools/content/projects.json`
   (`name, cat, t[], img, link, tech[], desc`) and run the build. It appears on
   the projects page; add its name to `FEATURED` in `tools/build_site.py` for
   the homepage slider (then paste the regenerated slider into `index.html`).
-- **Add a service / guide** — add an entry to `tools/data_services.py` or
+- **Add a service / guide**, add an entry to `tools/data_services.py` or
   `tools/data_blog.py` and run the build. Sitemap, nav and footer update automatically.
-- **Leads** — every form posts to Formspree (`xaqzrjow`) with a honeypot, consent,
+- **Leads**, every form posts to Formspree (`xaqzrjow`) with a honeypot, consent,
   UTM and page URL fields; successful submits show an on-page confirmation and
   fire a GA4 `generate_lead` event. Check the Formspree dashboard once after deploying.
-- **Change colours** — edit the custom properties at the top of `css/studio.css`.
+- **Change colours**, edit the custom properties at the top of `css/studio.css`.
 
 ## Outstanding items
 
-Search the codebase for `class="note"` and `class="todo"` — each marks content
+Search the codebase for `class="note"` and `class="todo"`, each marks content
 that needs real data before it should be published as fact:
 
-- [ ] **Domestic Real Estate screenshot** — only project still using the logo rather than a screenshot
-- [ ] **Exact production stack for Domestic Real Estate** — currently described generically
+- [ ] **Domestic Real Estate screenshot**, only project still using the logo rather than a screenshot
+- [ ] **Exact production stack for Domestic Real Estate**, currently described generically
 - [ ] **Verified results** for the three case studies (analytics, CRM exports, client confirmation)
-- [ ] **Correct LinkedIn URL** — two different ones existed previously; confirm and use one everywhere
-- [ ] **ISA / real estate call agent dates** — marked `2024` in `cv.html` and on the site
-- [ ] **Export the CV** — open `cv.html`, Ctrl+P → Save as PDF, replace `assets/doc/pdf/AbdurRauf.pdf`
+- [ ] **Correct LinkedIn URL**, two different ones existed previously; confirm and use one everywhere
+- [ ] **ISA / real estate call agent dates**, marked `2024` in `cv.html` and on the site
+- [ ] **Export the CV**, open `cv.html`, Ctrl+P → Save as PDF, replace `assets/doc/pdf/AbdurRauf.pdf`
 - [ ] **Link testimonials to their source** (Upwork/Fiverr/LinkedIn) so they are verifiable
 
 ## Outbound
@@ -89,4 +89,4 @@ those open. Neither works alone.
 
 ## License
 
-MIT — see [LICENSE](./LICENSE).
+MIT, see [LICENSE](./LICENSE).

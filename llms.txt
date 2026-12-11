@@ -3,7 +3,7 @@
 > Abdur Rauf is a full stack developer, technical operations lead and real estate support specialist based in Rawalpindi, Punjab, Pakistan. He supports U.S. Realtors remotely with websites, MLS listing support, CRM follow-up, Facebook Marketplace marketing, AI listing videos, lead generation, landing pages, SEO/GEO/AEO audits, cold email and social media, and builds Laravel, WordPress and React/Angular applications.
 
 Contact: rauforakzai10@gmail.com · +92 370 1913453 · WhatsApp https://wa.me/923701913453
-Reference client: Veronica Medellin, HomeSmart Houston — https://www.veronicasellshouston.com/
+Reference client: Veronica Medellin, HomeSmart Houston, https://www.veronicasellshouston.com/
 Starter offer: 1-month trial for $100, scoped in writing. No guarantees of leads, rankings or sales are made.
 
 ## Key pages
@@ -14,31 +14,31 @@ Starter offer: 1-month trial for $100, scoped in writing. No guarantees of leads
 - [Projects](https://raufokz.github.io/Abdur-Rauf/projects/)
 - [About](https://raufokz.github.io/Abdur-Rauf/about.html)
 - [Contact](https://raufokz.github.io/Abdur-Rauf/contact.html)
-- [Hire me — open to U.S. remote, Rawalpindi/Islamabad onsite and international roles](https://raufokz.github.io/Abdur-Rauf/hire-me.html)
+- [Hire me, open to U.S. remote, Rawalpindi/Islamabad onsite and international roles](https://raufokz.github.io/Abdur-Rauf/hire-me.html)
 - [Free Realtor profile & listing promotion](https://raufokz.github.io/Abdur-Rauf/for/free-realtor-profile.html)
 
 ## Services for Realtors
-- [Realtor website design & management](https://raufokz.github.io/Abdur-Rauf/services/realtor-website-design.html): Fast, mobile-first Realtor websites with IDX-ready search, property pages, agent profiles and lead capture — built and kept up to date.
+- [Realtor website design & management](https://raufokz.github.io/Abdur-Rauf/services/realtor-website-design.html): Fast, mobile-first Realtor websites with IDX-ready search, property pages, agent profiles and lead capture, built and kept up to date.
 - [MLS & listing management](https://raufokz.github.io/Abdur-Rauf/services/mls-listing-management.html): Authorized MLS listing entry and updates, property descriptions, photo organisation and consistent listing data across every platform.
 - [CRM setup & lead follow-up](https://raufokz.github.io/Abdur-Rauf/services/real-estate-crm-follow-up.html): Clean CRM pipelines, follow-up cadences, inbox monitoring and appointment setting so no buyer or seller lead goes cold.
 - [Facebook Marketplace marketing](https://raufokz.github.io/Abdur-Rauf/services/facebook-marketplace-real-estate.html): Compliant Facebook Marketplace posting and promotion for rentals and for-sale properties, with clean photos, copy and enquiry tracking.
-- [AI property listing videos](https://raufokz.github.io/Abdur-Rauf/services/ai-property-listing-videos.html): Scroll-stopping listing videos for Reels, Shorts, TikTok and your website — assembled from your approved photos and facts.
+- [AI property listing videos](https://raufokz.github.io/Abdur-Rauf/services/ai-property-listing-videos.html): Scroll-stopping listing videos for Reels, Shorts, TikTok and your website, assembled from your approved photos and facts.
 - [Buyer & seller lead generation](https://raufokz.github.io/Abdur-Rauf/services/real-estate-lead-generation.html): Landing pages, forms, valuation funnels and follow-up processes that bring buyer and seller enquiries to your pipeline.
-- [Real estate landing pages](https://raufokz.github.io/Abdur-Rauf/services/real-estate-landing-pages.html): Single-purpose, fast landing pages for valuations, open houses, new listings and neighbourhood campaigns — with tracked forms.
+- [Real estate landing pages](https://raufokz.github.io/Abdur-Rauf/services/real-estate-landing-pages.html): Single-purpose, fast landing pages for valuations, open houses, new listings and neighbourhood campaigns, with tracked forms.
 - [SEO, AEO & GEO audit](https://raufokz.github.io/Abdur-Rauf/services/real-estate-seo-audit.html): Technical and content audits for Realtor sites covering classic SEO, answer-engine (AEO) and generative-engine (GEO) visibility.
-- [Cold email outreach](https://raufokz.github.io/Abdur-Rauf/services/real-estate-cold-email-outreach.html): Compliant, plain-text cold email campaigns for agents, investors and lead sellers — domain setup, copy, sequences and reply handling.
+- [Cold email outreach](https://raufokz.github.io/Abdur-Rauf/services/real-estate-cold-email-outreach.html): Compliant, plain-text cold email campaigns for agents, investors and lead sellers, domain setup, copy, sequences and reply handling.
 - [Social media marketing](https://raufokz.github.io/Abdur-Rauf/services/real-estate-social-media-marketing.html): Content planning, scheduling and community management for Realtors across Instagram, Facebook, LinkedIn, YouTube and TikTok.
 - [Remote ISA / inside sales](https://raufokz.github.io/Abdur-Rauf/services/real-estate-isa-inside-sales.html): Remote inside sales agent support: lead qualification, call and text follow-up, appointment setting and hot-lead hand-off.
 - [Admin, data entry & database support](https://raufokz.github.io/Abdur-Rauf/services/real-estate-admin-data-entry-support.html): General administrative help for agents and teams: data entry, database cleanup, spreadsheets, inbox and calendar, and tidy records.
 - [Automation, email & SMS workflows](https://raufokz.github.io/Abdur-Rauf/services/real-estate-automation-workflows.html): Technical automation for agents: CRM workflows, instant lead replies, email and SMS sequences, reminders, forms and reporting.
-- [Digital marketing & Meta Ads](https://raufokz.github.io/Abdur-Rauf/services/real-estate-digital-marketing-meta-ads.html): Facebook and Instagram ads, email campaigns, landing pages and tracking set up for Realtors — with Fair Housing rules respected.
+- [Digital marketing & Meta Ads](https://raufokz.github.io/Abdur-Rauf/services/real-estate-digital-marketing-meta-ads.html): Facebook and Instagram ads, email campaigns, landing pages and tracking set up for Realtors, with Fair Housing rules respected.
 - [Team operations, hiring & onboarding](https://raufokz.github.io/Abdur-Rauf/services/real-estate-team-operations-hiring-support.html): Technical operations and HR-style support for teams: recruiting and interviewing assistants, onboarding, SOPs, tool access and workflow management.
 
 ## Guides
-- [Real estate SEO checklist for Realtors](https://raufokz.github.io/Abdur-Rauf/blog/real-estate-seo-checklist.html): Google Business Profile, local pages, schema, speed and the IDX trap — a practical checklist you can work through in a weekend.
-- [GEO and AEO for Realtors: getting cited by AI search](https://raufokz.github.io/Abdur-Rauf/blog/geo-aeo-for-realtors.html): Answer-first content, entity consistency, schema and crawler access — what actually helps AI assistants understand and cite a local agent.
+- [Real estate SEO checklist for Realtors](https://raufokz.github.io/Abdur-Rauf/blog/real-estate-seo-checklist.html): Google Business Profile, local pages, schema, speed and the IDX trap, a practical checklist you can work through in a weekend.
+- [GEO and AEO for Realtors: getting cited by AI search](https://raufokz.github.io/Abdur-Rauf/blog/geo-aeo-for-realtors.html): Answer-first content, entity consistency, schema and crawler access, what actually helps AI assistants understand and cite a local agent.
 - [What does a real estate virtual assistant do?](https://raufokz.github.io/Abdur-Rauf/blog/what-does-a-real-estate-virtual-assistant-do.html): The tasks a remote assistant can safely own, the work that needs a licensee, and how to start small.
-- [Facebook Marketplace for real estate: a workflow that stays inside the rules](https://raufokz.github.io/Abdur-Rauf/blog/facebook-marketplace-for-real-estate.html): Prepare, post, renew, reply and track — plus the policy and fair-housing points to check first.
-- [Speed to lead: a follow-up cadence Realtors can copy](https://raufokz.github.io/Abdur-Rauf/blog/speed-to-lead-follow-up-cadence.html): Minutes, hours, days and weeks — a plain follow-up plan with message ideas and compliance reminders.
+- [Facebook Marketplace for real estate: a workflow that stays inside the rules](https://raufokz.github.io/Abdur-Rauf/blog/facebook-marketplace-for-real-estate.html): Prepare, post, renew, reply and track, plus the policy and fair-housing points to check first.
+- [Speed to lead: a follow-up cadence Realtors can copy](https://raufokz.github.io/Abdur-Rauf/blog/speed-to-lead-follow-up-cadence.html): Minutes, hours, days and weeks, a plain follow-up plan with message ideas and compliance reminders.
 - [Cold email for real estate: a compliant, practical guide](https://raufokz.github.io/Abdur-Rauf/blog/real-estate-cold-email-guide.html): Authentication, lists, short copy and the CAN-SPAM requirements that keep outreach legal and deliverable.
 - [Realtor website features that actually generate leads](https://raufokz.github.io/Abdur-Rauf/blog/realtor-website-features-that-generate-leads.html): From floating search panels to mortgage calculators: what to build, what to keep subtle and what slows you down.

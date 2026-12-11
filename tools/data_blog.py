@@ -9,7 +9,7 @@ POSTS = [
   title="Real Estate SEO Checklist for Realtors: 25 Fixes That Matter",
   desc="A practical real estate SEO checklist for Realtors: Google Business Profile, local pages, technical SEO, schema markup, Core Web Vitals, IDX pitfalls and reviews.",
   h1="Real estate SEO checklist for Realtors",
-  excerpt="Google Business Profile, local pages, schema, speed and the IDX trap — a practical checklist you can work through in a weekend.",
+  excerpt="Google Business Profile, local pages, schema, speed and the IDX trap, a practical checklist you can work through in a weekend.",
   qa="Real estate SEO for Realtors comes down to five things: a verified Google Business Profile, one strong page per area you serve, a fast mobile site with clean technical SEO, structured data that identifies you as a local agent, and a steady stream of genuine reviews and local mentions.",
   body="""
 <h2 id="gbp">1. Google Business Profile</h2>
@@ -22,7 +22,7 @@ POSTS = [
 </ul>
 <h2 id="local">2. Local pages that match how people search</h2>
 <ul>
-<li>Create one page per city or neighbourhood you want to be known for — not one page listing 40 areas</li>
+<li>Create one page per city or neighbourhood you want to be known for, not one page listing 40 areas</li>
 <li>Include real local information: housing types, price ranges you have seen, commute notes, schools described factually, recent sales you represented</li>
 <li>Add an obvious call to action: valuation, saved search or consultation</li>
 <li>Link neighbourhood pages from your main navigation and from each other</li>
@@ -39,7 +39,7 @@ POSTS = [
 <h2 id="speed">4. Speed and Core Web Vitals</h2>
 <p>Google’s “good” thresholds are LCP under 2.5 seconds, INP under 200 milliseconds and CLS under 0.1. Large hero images, sliders, chat widgets and tracking scripts are the usual culprits on Realtor sites. Compress images, defer non-essential scripts and test on a mid-range phone, not your office computer.</p>
 <h2 id="idx">5. The IDX trap</h2>
-<p>Many IDX products show listings inside an iframe, which means the listing content often does not belong to your domain in search. Where your provider offers it, use a solution that creates crawlable, indexable property pages on your own domain, and still publish your own content — guides, neighbourhood pages and market notes — that no one else has.</p>
+<p>Many IDX products show listings inside an iframe, which means the listing content often does not belong to your domain in search. Where your provider offers it, use a solution that creates crawlable, indexable property pages on your own domain, and still publish your own content, guides, neighbourhood pages and market notes, that no one else has.</p>
 <h2 id="schema">6. Structured data</h2>
 <ul>
 <li><code>RealEstateAgent</code> or <code>LocalBusiness</code> on your home and contact pages with name, address, phone, area served, sameAs profiles</li>
@@ -55,7 +55,7 @@ POSTS = [
 <li>Case-style posts about homes you helped sell, with client permission</li>
 </ul>
 <h2 id="track">8. Measure it</h2>
-<p>Connect Google Search Console and Google Analytics, track form submits, calls and WhatsApp taps as conversions, and review queries monthly. Google Trends can show seasonality — for example when interest in “sell my house” rises in your area — so you publish before the peak, not during it.</p>
+<p>Connect Google Search Console and Google Analytics, track form submits, calls and WhatsApp taps as conversions, and review queries monthly. Google Trends can show seasonality, for example when interest in “sell my house” rises in your area, so you publish before the peak, not during it.</p>
 <p>If you would rather have someone else run through this list, I offer a <a href="../services/real-estate-seo-audit.html">real estate SEO, AEO and GEO audit</a> with a prioritised action plan. No one can promise rankings; the aim is to remove what is holding your site back.</p>""",
   faqs=[("How long does real estate SEO take to work?","Technical fixes can show effects within weeks, but ranking for competitive local terms usually takes several months of consistent work. Nobody can guarantee a position."),
         ("Do Realtors need a blog?","A blog is not mandatory, but local guides and market updates are the most reliable way to earn rankings for informational searches and to give AI assistants something to cite."),
@@ -67,11 +67,11 @@ POSTS = [
   title="GEO & AEO for Realtors: How to Get Cited by ChatGPT, Gemini and Google AI Overviews",
   desc="What GEO and AEO mean for Realtors and how to structure your website so AI assistants and answer engines can understand, trust and cite you. No hype, no guarantees.",
   h1="GEO and AEO for Realtors: getting cited by AI search",
-  excerpt="Answer-first content, entity consistency, schema and crawler access — what actually helps AI assistants understand and cite a local agent.",
-  qa="AEO (answer engine optimization) structures your content so it can be lifted as a direct answer. GEO (generative engine optimization) makes your brand, expertise and pages easy for AI tools such as ChatGPT, Gemini and Perplexity to understand and cite. For a Realtor that means clear answers, consistent local details, structured data and third-party proof — not tricks.",
+  excerpt="Answer-first content, entity consistency, schema and crawler access, what actually helps AI assistants understand and cite a local agent.",
+  qa="AEO (answer engine optimization) structures your content so it can be lifted as a direct answer. GEO (generative engine optimization) makes your brand, expertise and pages easy for AI tools such as ChatGPT, Gemini and Perplexity to understand and cite. For a Realtor that means clear answers, consistent local details, structured data and third-party proof, not tricks.",
   body="""
 <h2 id="shift">What changed</h2>
-<p>Buyers and sellers increasingly ask assistants questions such as “who is a good realtor in Katy for first-time buyers?” or “how much does it cost to sell a house in Texas?”. AI tools may answer directly and cite a few sources. Being understandable and trustworthy to those systems is a different job from ranking ten blue links — but the foundations overlap.</p>
+<p>Buyers and sellers increasingly ask assistants questions such as “who is a good realtor in Katy for first-time buyers?” or “how much does it cost to sell a house in Texas?”. AI tools may answer directly and cite a few sources. Being understandable and trustworthy to those systems is a different job from ranking ten blue links, but the foundations overlap.</p>
 <h2 id="definitions">SEO vs AEO vs GEO in one table</h2>
 <table>
 <tr><th>Term</th><th>Goal</th><th>What you do</th></tr>
@@ -86,7 +86,7 @@ POSTS = [
 <ul>
 <li>Use the same name, brokerage, license number, phone and service area on your website, Google Business Profile, Zillow/Realtor.com profiles and social accounts</li>
 <li>Add an About page with real credentials and link to your profiles using <code>sameAs</code> in structured data</li>
-<li>Describe the areas you serve by name — cities, neighbourhoods and ZIP codes</li>
+<li>Describe the areas you serve by name, cities, neighbourhoods and ZIP codes</li>
 </ul>
 <h3>Add structured data</h3>
 <p>JSON-LD for <code>RealEstateAgent</code>, <code>Person</code>, <code>FAQPage</code>, <code>Article</code> and <code>BreadcrumbList</code> gives machines an unambiguous summary. It does not force a citation; it removes guesswork.</p>
@@ -110,7 +110,7 @@ POSTS = [
   desc="A clear guide to what a real estate virtual assistant can do for a Realtor, what must stay with a licensed agent, and how to start with a small trial.",
   h1="What does a real estate virtual assistant do?",
   excerpt="The tasks a remote assistant can safely own, the work that needs a licensee, and how to start small.",
-  qa="A real estate virtual assistant handles the repeatable, non-licensed work behind an agent’s business: listing data entry, CRM updates, lead follow-up, scheduling, social media, marketing assets and website updates. Anything that needs a license — negotiating, giving advice or representing a client — stays with the agent.",
+  qa="A real estate virtual assistant handles the repeatable, non-licensed work behind an agent’s business: listing data entry, CRM updates, lead follow-up, scheduling, social media, marketing assets and website updates. Anything that needs a license, negotiating, giving advice or representing a client, stays with the agent.",
   body="""
 <h2 id="tasks">Tasks a real estate VA can own</h2>
 <ul>
@@ -137,7 +137,7 @@ POSTS = [
 <p>Because I also build websites and CRM integrations, a broken form or a failing automation is fixed rather than just reported. That is the difference described on the <a href="../services/real-estate-virtual-assistant.html">real estate virtual assistant page</a>.</p>""",
   faqs=[("Can a virtual assistant enter listings in the MLS?","Only when your brokerage authorizes it and local MLS rules allow it. The agent and brokerage remain responsible for accuracy and compliance."),
         ("How many hours does a Realtor need from a VA?","Many agents start with 10 to 20 hours a month on two or three recurring tasks and expand from there."),
-        ("Is a VA different from an ISA?","An ISA focuses on lead conversion — calling, texting and booking appointments. A VA covers broader admin and marketing. Some people do both.")],
+        ("Is a VA different from an ISA?","An ISA focuses on lead conversion, calling, texting and booking appointments. A VA covers broader admin and marketing. Some people do both.")],
   related=["speed-to-lead-follow-up-cadence","facebook-marketplace-for-real-estate"], svc=["real-estate-virtual-assistant","real-estate-isa-inside-sales"],
  ),
  dict(
@@ -145,7 +145,7 @@ POSTS = [
   title="Facebook Marketplace for Real Estate: A Policy-Aware Listing Workflow",
   desc="How Realtors and property managers can use Facebook Marketplace for property listings without duplicate posts or policy trouble: workflow, photos, replies and tracking.",
   h1="Facebook Marketplace for real estate: a workflow that stays inside the rules",
-  excerpt="Prepare, post, renew, reply and track — plus the policy and fair-housing points to check first.",
+  excerpt="Prepare, post, renew, reply and track, plus the policy and fair-housing points to check first.",
   qa="Facebook Marketplace can add local visibility for property listings if you follow Meta’s current Commerce Policies and housing rules. A reliable workflow is: verify account access, prepare accurate photos and copy, post one listing per property, renew rather than duplicate, reply fast with approved scripts and log every enquiry in your CRM.",
   body="""
 <h2 id="check">1. Check what your account can do</h2>
@@ -154,7 +154,7 @@ POSTS = [
 <ul>
 <li>Use your own, current photos with a clean cover image</li>
 <li>Put price, beds, baths and area in the first lines; keep the facts identical to the MLS record</li>
-<li>Avoid discriminatory language or steering — describe the property, not the “type of person” it suits</li>
+<li>Avoid discriminatory language or steering, describe the property, not the “type of person” it suits</li>
 <li>Check your MLS and brokerage rules about displaying listing data on third-party sites</li>
 </ul>
 <h2 id="post">3. Post once, renew carefully</h2>
@@ -165,7 +165,7 @@ POSTS = [
 <p>Ads for housing are subject to Meta’s Special Ad Category rules, which restrict targeting options. Keep paid campaigns separate from organic posting and follow the platform’s requirements.</p>
 <h2 id="track">6. Track what happens</h2>
 <p>Log the source (“Marketplace”) and the listing for every enquiry. After a month you will see which properties produced conversations and which need better photos or pricing.</p>
-<p>I can run this workflow for you — see <a href="../services/facebook-marketplace-real-estate.html">Facebook Marketplace marketing for real estate</a>.</p>""",
+<p>I can run this workflow for you, see <a href="../services/facebook-marketplace-real-estate.html">Facebook Marketplace marketing for real estate</a>.</p>""",
   faqs=[("Can Realtors sell homes on Facebook Marketplace?","Meta allows certain property listings in supported regions under its policies. Verify the current rules for your account and local requirements before posting."),
         ("Why was my listing removed?","Common reasons are duplicate posts, misleading prices, prohibited content or a category mismatch. Review the removal notice and Meta’s policy page, then edit rather than repost.")],
   related=["what-does-a-real-estate-virtual-assistant-do","speed-to-lead-follow-up-cadence"], svc=["facebook-marketplace-real-estate","ai-property-listing-videos"],
@@ -175,11 +175,11 @@ POSTS = [
   title="Speed to Lead: A Simple Follow-Up Cadence for Realtors (Template)",
   desc="A practical lead follow-up cadence for Realtors with timing, channels and message ideas, plus the consent and compliance points to respect.",
   h1="Speed to lead: a follow-up cadence Realtors can copy",
-  excerpt="Minutes, hours, days and weeks — a plain follow-up plan with message ideas and compliance reminders.",
+  excerpt="Minutes, hours, days and weeks, a plain follow-up plan with message ideas and compliance reminders.",
   qa="Respond to a new real estate lead within minutes, attempt a call the same day, then follow a spaced sequence of useful touches over several weeks before moving the contact to long-term nurture. Log every attempt in your CRM and respect consent and Do-Not-Call rules.",
   body="""
 <h2 id="why">Why speed matters</h2>
-<p>An enquirer who filled in a form is thinking about your area <em>now</em> and has often contacted other agents. Replying quickly generally improves your chance of starting a conversation — test your own numbers by comparing conversion for leads contacted within ten minutes and those contacted later.</p>
+<p>An enquirer who filled in a form is thinking about your area <em>now</em> and has often contacted other agents. Replying quickly generally improves your chance of starting a conversation, test your own numbers by comparing conversion for leads contacted within ten minutes and those contacted later.</p>
 <h2 id="cadence">The cadence</h2>
 <table>
 <tr><th>When</th><th>Channel</th><th>Goal</th></tr>
@@ -194,8 +194,8 @@ POSTS = [
 <h2 id="messages">Message ideas</h2>
 <ul>
 <li><strong>First reply:</strong> “Hi [Name], thanks for reaching out about [address/area]. Are you hoping to move in the next 30 days or just exploring?”</li>
-<li><strong>Useful touch:</strong> “Three homes just listed in [area] match what you described — want me to send them?”</li>
-<li><strong>Soft close:</strong> “I will stop messages unless you want updates — reply YES to keep getting listings.”</li>
+<li><strong>Useful touch:</strong> “Three homes just listed in [area] match what you described, want me to send them?”</li>
+<li><strong>Soft close:</strong> “I will stop messages unless you want updates, reply YES to keep getting listings.”</li>
 </ul>
 <h2 id="rules">Compliance reminders</h2>
 <ul>
@@ -205,7 +205,7 @@ POSTS = [
 <li>Keep scripts truthful; do not imply a relationship that does not exist</li>
 </ul>
 <h2 id="automate">What to automate and what not to</h2>
-<p>Automate the first acknowledgement, task creation and stale-lead alerts. Keep calls and replies to questions human. I set this up in GoHighLevel and other CRMs — see <a href="../services/real-estate-crm-follow-up.html">CRM setup and lead follow-up</a> or the <a href="../services/real-estate-isa-inside-sales.html">remote ISA service</a>.</p>""",
+<p>Automate the first acknowledgement, task creation and stale-lead alerts. Keep calls and replies to questions human. I set this up in GoHighLevel and other CRMs, see <a href="../services/real-estate-crm-follow-up.html">CRM setup and lead follow-up</a> or the <a href="../services/real-estate-isa-inside-sales.html">remote ISA service</a>.</p>""",
   faqs=[("How many times should I follow up with a real estate lead?","Many agents use six to eight touches in the first few weeks, then move the contact to monthly nurture. Adjust by lead source and the person’s replies."),
         ("Should I text every lead?","Only where you have the consent required for marketing messages, and always with a way to opt out.")],
   related=["what-does-a-real-estate-virtual-assistant-do","real-estate-cold-email-guide"], svc=["real-estate-crm-follow-up","real-estate-isa-inside-sales"],
@@ -234,7 +234,7 @@ POSTS = [
 <li>Personalise with a real detail, not a mail-merge guess</li>
 </ul>
 <p>Example for lead-sharing:</p>
-<blockquote>Subject: Seller valuation request — Romeoville, IL 60446<br>Hi Tiana, we received a seller valuation request for a single-family home (1 bed, 1 bath, excellent condition, selling ASAP) and are offering it to a limited number of agents. If you would like to discuss, reply to this email and we will share terms. — Abdur Rauf</blockquote>
+<blockquote>Subject: Seller valuation request, Romeoville, IL 60446<br>Hi Tiana, we received a seller valuation request for a single-family home (1 bed, 1 bath, excellent condition, selling ASAP) and are offering it to a limited number of agents. If you would like to discuss, reply to this email and we will share terms., Abdur Rauf</blockquote>
 <h2 id="law">4. What CAN-SPAM requires</h2>
 <ul>
 <li>Do not use false or misleading header information or subject lines</li>
@@ -246,14 +246,14 @@ POSTS = [
 <p class="note">This is general information, not legal advice. State laws and rules for calls and texts differ.</p>
 <h2 id="followup">5. Sequence and replies</h2>
 <p>Three to four emails over about two weeks, each adding one useful point. Reply to positive responses within the hour and move them to your CRM. See <a href="../services/real-estate-cold-email-outreach.html">cold email outreach for real estate</a> if you want this run for you.</p>""",
-  faqs=[("How many cold emails should I send a day?","Start low — a few dozen per mailbox per day — and increase slowly while watching bounces and replies."),
+  faqs=[("How many cold emails should I send a day?","Start low, a few dozen per mailbox per day, and increase slowly while watching bounces and replies."),
         ("Is it OK to email agents about leads I want to sell them?","Business email is allowed under CAN-SPAM if you follow its rules and your offer is accurate. Be clear about what is offered and how pricing works.")],
   related=["speed-to-lead-follow-up-cadence","real-estate-seo-checklist"], svc=["real-estate-cold-email-outreach","real-estate-lead-generation"],
  ),
  dict(
   slug="realtor-website-features-that-generate-leads", tag="Web design", read="8 min",
   title="Realtor Website Features That Actually Generate Leads (and Ones That Don’t)",
-  desc="The Realtor website features that capture leads — search, property cards, valuation forms, calculators, maps, sticky CTAs — plus design effects worth using and ones to skip.",
+  desc="The Realtor website features that capture leads, search, property cards, valuation forms, calculators, maps, sticky CTAs, plus design effects worth using and ones to skip.",
   h1="Realtor website features that actually generate leads",
   excerpt="From floating search panels to mortgage calculators: what to build, what to keep subtle and what slows you down.",
   qa="The Realtor website features that most reliably produce leads are a fast mobile experience, a prominent search or valuation form, image-first property cards, a sticky call-to-action, neighbourhood content and a clear agent profile. Visual effects should support those goals and never slow the page.",

@@ -135,6 +135,7 @@ def head(path, depth, title, desc, jsonld="", robots="index, follow, max-snippet
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@600&display=swap" />
 <link rel="stylesheet" href="{P}css/studio.css" />
 <link rel="stylesheet" href="{P}css/pages.css" />
+<link rel="stylesheet" href="{P}css/rt.css" />
 <script>document.documentElement.classList.add("js");</script>
 {extra}
 {jsonld}
@@ -192,7 +193,7 @@ def footer_html(depth):
     <div class="sf-top">
       <div class="sf-brand">
         <a class="nav-logo" href="{P}index.html" aria-label="Abdur Rauf, home"><span class="logo-mark"><img src="{P}assets/images/my-images/avatar-cartoon-96.webp" alt="" width="48" height="48"></span></a>
-        <p>Real estate support &amp; marketing for U.S. Realtors, plus full stack development — delivered remotely from Rawalpindi, Pakistan.</p>
+        <p>Real estate support &amp; marketing for U.S. Realtors, plus full stack development, delivered remotely from Rawalpindi, Pakistan.</p>
         <form class="sf-news" data-news action="{FORM}" method="POST" aria-label="Request a free audit">
           <input type="hidden" name="_subject" value="Footer: free audit request" />
           <input type="email" name="email" placeholder="Your email for a free audit" autocomplete="email" aria-label="Your email" required />
@@ -243,7 +244,7 @@ def crumbs(items):
 def aurora():
     return '<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>'
 
-def lead_form(fid, depth, service="", compact=False, heading="Get a free quote", sub="Tell me what you need — I reply within one business day.", subject="Website enquiry", button="Send my request →"):
+def lead_form(fid, depth, service="", compact=False, heading="Get a free quote", sub="Tell me what you need, I reply within one business day.", subject="Website enquiry", button="Send my request →"):
     P = pre(depth)
     opts = '<option value="">Select a service…</option>' + "".join(
         f'<option value="{esc(o)}"{" selected" if o == service else ""}>{esc(o)}</option>' for o in SERVICE_OPTIONS)
@@ -276,7 +277,7 @@ def lead_form(fid, depth, service="", compact=False, heading="Get a free quote",
   <button class="btn btn-accent btn-lg full shine" type="submit">{esc(button)}</button>
   <p class="form-msg" role="status" aria-live="polite"></p>
   <p class="alt">Prefer chat? <a href="{wa()}" target="_blank" rel="noopener">WhatsApp {PHONE}</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></p>
-  <div class="ok-panel"><div class="tick">✓</div><h3>Thanks — I’ve got your request.</h3><p>I’ll reply by email (or WhatsApp if you gave a number) within one business day. For anything urgent, message me directly.</p><a class="btn btn-wa" href="{wa('Hi Abdur, I just sent a request through your website.')}" target="_blank" rel="noopener">Say hi on WhatsApp</a></div>
+  <div class="ok-panel"><div class="tick">✓</div><h3>Thanks, I’ve got your request.</h3><p>I’ll reply by email (or WhatsApp if you gave a number) within one business day. For anything urgent, message me directly.</p><a class="btn btn-wa" href="{wa('Hi Abdur, I just sent a request through your website.')}" target="_blank" rel="noopener">Say hi on WhatsApp</a></div>
 </form>"""
 
 def faq_html(faqs, cls="faq"):
