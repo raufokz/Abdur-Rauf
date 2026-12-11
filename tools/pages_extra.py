@@ -90,7 +90,7 @@ def contact():
             ("Is the quote really free?", "Yes. I'll review what you send and reply with scope, timeline and price. There is no obligation to proceed."),
             ("Can I start with a small trial?", "Yes. The 1-month $100 starter trial lets you test the working relationship on a defined scope before committing further.")]
     main = f"""{crumbs([("Home", "index.html"), ("Contact", "")])}
-{hero("Contact", "Let's talk about<br>your next project.", "Tell me what you need, a Realtor website, follow-up support, an SEO audit or a custom build. I reply within one business day with a clear next step.", P, actions=f'<a class="btn btn-wa btn-lg" href="{wa()}" target="_blank" rel="noopener">Chat on WhatsApp</a><a class="btn btn-ghost btn-lg" href="mailto:{EMAIL}">{EMAIL}</a>', aside='<aside class="hero-card tilt glow-card" data-glow><img src="assets/images/my-images/about-4.webp" alt="Abdur Rauf in sunglasses by a turquoise lake" width="720" height="720" style="width:100%;border-radius:18px;aspect-ratio:1;object-fit:cover"><span class="tagline" style="margin-top:14px">Replies within one business day</span></aside>')}
+{hero("Contact", "Let's talk about<br>your next project.", "Tell me what you need, a Realtor website, follow-up support, an SEO audit or a custom build. I reply within one business day with a clear next step.", P, actions=f'<a class="btn btn-wa btn-lg" href="{wa()}" target="_blank" rel="noopener">Chat on WhatsApp</a><a class="btn btn-ghost btn-lg" href="mailto:{EMAIL}">{EMAIL}</a>', aside='<aside class="hero-card tilt glow-card" data-glow><img src="assets/images/my-images/about-4.webp" srcset="assets/images/my-images/about-4-400.webp 400w, assets/images/my-images/about-4.webp 720w" sizes="(max-width: 860px) 90vw, 440px" alt="Abdur Rauf in sunglasses by a turquoise lake" width="720" height="720" fetchpriority="high" style="width:100%;border-radius:18px;aspect-ratio:1;object-fit:cover"><span class="tagline" style="margin-top:14px">Replies within one business day</span></aside>')}
 <section class="band tight">
   <div class="contact-split">
     <div>
@@ -407,6 +407,21 @@ TIMELINE = [("2023", "Office Boy → office support", "Kept the office running w
             ("Operations", "Technical Operations · AESYRIX", "IT support, WordPress projects, hosting, deployment and the workflows that keep client work moving."),
             ("Now", "Technical Operations Team Lead", "Team coordination, workflow management, hiring and interviews, while still writing code."),
             ("Now", "International freelancer", "Real estate platforms, CRM automation and custom web apps for direct clients, including a Houston Realtor.")]
+MY_DIMS = {1: (720, 925), 2: (720, 720), 3: (720, 863), 4: (720, 720), 5: (640, 1079)}
+
+
+def my_img(n, alt, depth=0, sizes="(max-width: 700px) 70vw, 360px", lazy=True, full=False, style=""):
+    """Responsive <img> for the owner's photos (400w + base webp, optional lightbox source)."""
+    P = "../" * depth
+    w, h = MY_DIMS[n]
+    d = f' data-full="{P}assets/images/my-images/about-{n}-lg.webp"' if full else ""
+    load = 'loading="lazy" decoding="async"' if lazy else 'loading="eager" fetchpriority="high"'
+    st = f' style="{style}"' if style else ""
+    return (f'<img src="{P}assets/images/my-images/about-{n}.webp" srcset="{P}assets/images/my-images/about-{n}-400.webp 400w, '
+            f'{P}assets/images/my-images/about-{n}.webp {w}w" sizes="{sizes}" alt="{esc(alt)}" width="{w}" height="{h}" {load}{d}{st}>')
+
+
+
 def about():
     path = "about.html"; P = ""
     title = "About Abdur Rauf | Real Estate Support Specialist & Full Stack Developer in Rawalpindi"
@@ -423,12 +438,12 @@ def about():
     jl = faq_ld_page(path, title, desc, faqs, "About", [], "AboutPage", extra=[person])
     M = "assets/images/my-images/"
     mq = "".join(f"<span>{esc(x)}</span>" for x in skills + ["Remote real estate support", "Lead follow-up", "AI listing videos", "Cold email", "Social media"])
-    polaroids = [(1, "Offline mode", "Abdur Rauf outdoors by a lake, wearing a denim jacket", 827, 1063),
+    polaroids = [(1, "Offline mode", "Abdur Rauf outdoors by a lake, wearing a denim jacket", 720, 925),
                  (2, "Focused", "Portrait of Abdur Rauf in a black kurta", 720, 720),
                  (3, "Sky's the limit", "Abdur Rauf in a red checked shirt against a blue sky", 720, 863),
                  (4, "Recharge", "Abdur Rauf in sunglasses and a red checked shirt by a turquoise lake", 720, 720),
                  (5, "Orakzai", "Abdur Rauf wearing a cap that reads Orakzai", 640, 1079)]
-    gal = "".join(f'<figure class="polaroid reveal"><div class="pi"><img src="{M}about-{n}.webp" alt="{esc(alt)}" width="{w}" height="{h}" loading="lazy" decoding="async"></div><figcaption>{esc(cap)}</figcaption></figure>' for n, cap, alt, w, h in polaroids)
+    gal = "".join(f'<figure class="polaroid reveal"><div class="pi">{my_img(n, alt, full=True, sizes="280px")}</div><figcaption>{esc(cap)}</figcaption></figure>' for n, cap, alt, w, h in polaroids)
     flips = [("📍", "Where", "Rawalpindi, Pakistan", "Based in Rawalpindi, Punjab. Onsite roles in Rawalpindi or Islamabad are welcome, and remote work is my daily normal.", "var(--accent-soft)"),
              ("🕒", "When", "U.S. hours overlap", "I work on PKT (UTC+5) and schedule calls and quick replies inside U.S. Central and Eastern business hours.", "var(--mint)"),
              ("🗣️", "Languages", "English and Urdu", "I write and speak in English for U.S. clients, and in Urdu with local teams.", "var(--yellow)"),
@@ -439,15 +454,15 @@ def about():
 <p class="typed-line">I'm a <b data-typed="Full Stack Developer|Technical Ops Lead|Real Estate VA|Automation builder|Digital marketer"></b><span class="caret" aria-hidden="true"></span></p>
 <p class="lede">I'm Abdur Rauf, based in Rawalpindi, Pakistan. I started in an office, taught myself to code, and now build websites and run follow-up, listings and marketing for U.S. Realtors, remotely and in overlap with your hours.</p>
 <div class="hero-actions"><a class="btn btn-accent btn-lg shine" href="contact.html">Work with me →</a><a class="btn btn-ghost btn-lg" href="hire-me.html">Hire me</a><a class="btn btn-ghost btn-lg" href="assets/doc/pdf/AbdurRauf.pdf" target="_blank" rel="noopener">Download CV ↓</a></div></div>
-<div class="photo-stack" data-parallax="0.05" data-confetti title="Click for confetti">
-<figure class="ps-a"><img src="{M}about-2.webp" alt="Portrait of Abdur Rauf in a black kurta" width="720" height="720" loading="eager"></figure>
-<figure class="ps-b"><img src="{M}about-3.webp" alt="Abdur Rauf in a red checked shirt against a blue sky" width="720" height="863" loading="eager"></figure>
-<figure class="ps-c"><img src="{M}about-4.webp" alt="Abdur Rauf in sunglasses by a turquoise lake" width="720" height="720" loading="eager" fetchpriority="high"></figure>
+<div class="photo-stack" data-parallax="0.05" data-confetti data-sparkle title="Click for confetti">
+<figure class="ps-a">{my_img(2, "Portrait of Abdur Rauf in a black kurta", lazy=False, sizes="290px")}</figure>
+<figure class="ps-b">{my_img(3, "Abdur Rauf in a red checked shirt against a blue sky", sizes="290px")}</figure>
+<figure class="ps-c">{my_img(4, "Abdur Rauf in sunglasses by a turquoise lake", lazy=False, sizes="300px")}</figure>
 <span class="ps-badge b1">💻 Full stack</span><span class="ps-badge b2">🏠 Real estate ops</span></div></div></section>
 <div class="fx-marquee" aria-hidden="true"><div>{mq}{mq}</div></div>
 <section class="band tight" id="story"><div class="band-h"><span class="kicker">My story</span><h2>Where you start isn't where you stop.</h2><p>Scroll and watch the line fill in.</p></div><div class="tl">{tl}</div></section>
-<section class="band tight"><div class="band-h"><span class="kicker">Behind the screen</span><h2>A few snapshots.</h2><p>Drag or swipe the strip. The person who answers your messages, in daylight.</p></div>
-<div class="gallery" tabindex="0" aria-label="Photo gallery, scroll sideways">{gal}</div></section>
+<section class="band tight"><div class="band-h"><span class="kicker">Behind the screen</span><h2>A few snapshots.</h2><p>Swipe the strip, and tap a photo to enlarge it. The person who answers your messages, in daylight.</p></div>
+<div class="gallery" data-lightbox tabindex="0" aria-label="Photo gallery, scroll sideways. Click a photo to enlarge.">{gal}</div></section>
 <section class="band tight"><div class="band-h"><span class="kicker">Fast facts</span><h2>Hover or tap to flip.</h2></div><div class="flips">{fl}</div></section>
 <section class="band tight" id="play"><div class="lg" id="leadGame" data-cta="pricing.html#trial"><div><span class="kicker">Take a break</span><h2>Catch the leads.</h2><p>Real leads should never hit the floor. You have 30 seconds. Tap the houses, calls and messages. Avoid the bugs and fires.</p>
 <div class="lg-stats"><span><b data-lg-score>0</b>Score</span><span><b data-lg-time>30</b>Seconds</span><span><b data-lg-best>0</b>Best</span></div>
@@ -475,7 +490,7 @@ def hire():
     desc = "Abdur Rauf is open to onsite roles in Rawalpindi and Islamabad, remote roles and opportunities abroad: PHP/WordPress/full stack, technical operations lead, real estate VA/ISA, digital marketing and more."
     faqs = [("Where can Abdur work?", "Onsite in Rawalpindi or Islamabad, remotely, or abroad where relocation and visa support are available."), ("What roles is he looking for?", "Full stack and PHP/WordPress development, technical operations lead, real estate VA/ISA/lead manager, digital marketing and Meta Ads, inside sales/BD, cold email and lead gen, team lead or project coordinator, and executive/admin assistant."), ("How can I get his CV?", "Download the PDF from this page or view the web CV.")]
     main = f"""{crumbs([("Home", "index.html"), ("Hire me", "")])}
-{hero("Open to work", "Hire a developer who<br>also runs real estate ops.", "Onsite in Rawalpindi or Islamabad, fully remote, or abroad. Recruiters and employers: here are the roles I fit and the fastest ways to reach me.", P, actions='<a class="btn btn-accent btn-lg shine" href="assets/doc/pdf/AbdurRauf.pdf" target="_blank" rel="noopener">Download CV (PDF) ↓</a><a class="btn btn-ghost btn-lg" href="cv.html">View web CV</a><a class="btn btn-wa btn-lg" href="' + wa("Hi Abdur, I would like to discuss a role.") + '" target="_blank" rel="noopener">WhatsApp</a>', aside='<aside class="hero-card tilt glow-card" data-glow><img src="assets/images/my-images/about-2.webp" alt="Portrait of Abdur Rauf in a black kurta" width="720" height="720" style="width:100%;border-radius:18px;aspect-ratio:1;object-fit:cover"><span class="tagline" style="margin-top:14px">Open to work · U.S. remote, Rawalpindi, Islamabad</span></aside>')}
+{hero("Open to work", "Hire a developer who<br>also runs real estate ops.", "Onsite in Rawalpindi or Islamabad, fully remote, or abroad. Recruiters and employers: here are the roles I fit and the fastest ways to reach me.", P, actions='<a class="btn btn-accent btn-lg shine" href="assets/doc/pdf/AbdurRauf.pdf" target="_blank" rel="noopener">Download CV (PDF) ↓</a><a class="btn btn-ghost btn-lg" href="cv.html">View web CV</a><a class="btn btn-wa btn-lg" href="' + wa("Hi Abdur, I would like to discuss a role.") + '" target="_blank" rel="noopener">WhatsApp</a>', aside='<aside class="hero-card tilt glow-card" data-glow><img src="assets/images/my-images/about-2.webp" srcset="assets/images/my-images/about-2-400.webp 400w, assets/images/my-images/about-2.webp 720w" sizes="(max-width: 860px) 90vw, 440px" alt="Portrait of Abdur Rauf in a black kurta" width="720" height="720" fetchpriority="high" style="width:100%;border-radius:18px;aspect-ratio:1;object-fit:cover"><span class="tagline" style="margin-top:14px">Open to work · U.S. remote, Rawalpindi, Islamabad</span></aside>')}
 <section class="band tight"><div class="band-h"><span class="kicker">Where I'm looking</span><h2>Three ways to work with me.</h2></div>
 <div class="cards"><div class="fcard reveal"><span class="ico">🇺🇸</span><h3>U.S.-based remote roles</h3><p>Virtual Assistant, Account Coordinator, ISA / lead manager or Real Estate Support Specialist for a Realtor, investor, brokerage or team, long-term, with U.S. hours overlap.</p><a class="go" href="for-realtors.html">Realtor services →</a></div>
 <div class="fcard reveal"><span class="ico">🏢</span><h3>Onsite, Rawalpindi / Islamabad</h3><p>PHP / WordPress / full stack developer, technical operations lead, digital marketing or team-lead roles at a local company or software house.</p><a class="go" href="cv.html">View CV →</a></div>
