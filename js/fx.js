@@ -1,0 +1,147 @@
+/* Visual effects + small interactive extras (site-wide, progressive enhancement).
+   - [data-particles] canvases: floating, linking particles that react to the pointer
+   - [data-typed]: rotating typed phrases
+   - [data-glow]: cursor-follow glow;  [data-parallax]: scroll parallax
+   - .tl: timeline progress line;  [data-confetti]: confetti burst on click
+   - #leadGame: "Catch the leads" mini game */
+(() => {
+  'use strict';
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const small = matchMedia('(max-width: 700px)').matches;
+
+  /* ---------- particles ---------- */
+  $$('canvas[data-particles]').forEach((cv) => {
+    const ctx = cv.getContext('2d'); if (!ctx) return;
+    const host = cv.parentElement; const dpr = Math.min(devicePixelRatio || 1, 2);
+    const color = cv.dataset.color || '255,91,36';
+    let w = 0, h = 0, pts = [], raf = 0, live = false, mx = -999, my = -999;
+    const size = () => {
+      const r = host.getBoundingClientRect(); w = r.width; h = r.height;
+      cv.width = w * dpr; cv.height = h * dpr; cv.style.width = w + 'px'; cv.style.height = h + 'px'; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.max(16, Math.min(small ? 28 : 64, Math.round((w * h) / 17000)));
+      pts = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35, r: Math.random() * 1.8 + .7 }));
+    };
+    const draw = () => {
+      ctx.clearRect(0, 0, w, h);
+      for (const p of pts) {
+        if (!reduce) { p.x += p.vx; p.y += p.vy; }
+        if (p.x < 0 || p.x > w) p.vx *= -1; if (p.y < 0 || p.y > h) p.vy *= -1;
+        const dx = p.x - mx, dy = p.y - my, d2 = dx * dx + dy * dy;
+        if (d2 < 9000 && !reduce) { const f = (1 - d2 / 9000) * .9; p.x += dx * f * .05; p.y += dy * f * .05; }
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fillStyle = `rgba(${color},.55)`; ctx.fill();
+      }
+      for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+        const a = pts[i], b = pts[j], dx = a.x - b.x, dy = a.y - b.y, d = dx * dx + dy * dy;
+        if (d < 11000) { ctx.strokeStyle = `rgba(${color},${(1 - d / 11000) * .22})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+      }
+      if (live && !reduce) raf = requestAnimationFrame(draw);
+    };
+    size();
+    if ('IntersectionObserver' in window) new IntersectionObserver((es) => es.forEach((e) => {
+      live = e.isIntersecting; cancelAnimationFrame(raf); if (live) draw();
+    })).observe(host); else { live = true; draw(); }
+    addEventListener('resize', () => { size(); draw(); });
+    host.addEventListener('pointermove', (e) => { const r = host.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; }, { passive: true });
+    host.addEventListener('pointerleave', () => { mx = my = -999; });
+    draw();
+  });
+
+  /* ---------- typed phrases ---------- */
+  $$('[data-typed]').forEach((el) => {
+    const words = el.dataset.typed.split('|'); if (!words.length) return;
+    if (reduce) { el.textContent = words[0]; return; }
+    let wi = 0, ci = 0, del = false;
+    const tick = () => {
+      const word = words[wi];
+      el.textContent = word.slice(0, ci);
+      if (!del && ci === word.length) { del = true; return setTimeout(tick, 1500); }
+      if (del && ci === 0) { del = false; wi = (wi + 1) % words.length; return setTimeout(tick, 300); }
+      ci += del ? -1 : 1; setTimeout(tick, del ? 28 : 65);
+    };
+    tick();
+  });
+
+  /* ---------- cursor glow ---------- */
+  $$('[data-glow]').forEach((el) => el.addEventListener('pointermove', (e) => {
+    const r = el.getBoundingClientRect(); el.style.setProperty('--mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }, { passive: true }));
+
+  /* ---------- parallax + timeline progress ---------- */
+  const par = $$('[data-parallax]'), tls = $$('.tl');
+  if ((par.length || tls.length) && !reduce) {
+    let ticking = false;
+    const run = () => {
+      ticking = false; const vh = innerHeight;
+      par.forEach((el) => { const r = el.getBoundingClientRect(); if (r.bottom < -100 || r.top > vh + 100) return; el.style.setProperty('--py', ((r.top + r.height / 2 - vh / 2) * -(+el.dataset.parallax || .06)).toFixed(1) + 'px'); });
+      tls.forEach((t) => { const r = t.getBoundingClientRect(); const p = Math.min(1, Math.max(0, (vh * .6 - r.top) / r.height)); t.style.setProperty('--p', (p * 100).toFixed(1) + '%'); });
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(run); } }, { passive: true });
+    run();
+  } else tls.forEach((t) => t.style.setProperty('--p', '100%'));
+
+  /* ---------- confetti ---------- */
+  let cc, cctx, bits = [], crun = false;
+  const ensureCanvas = () => {
+    if (cc) return; cc = document.createElement('canvas'); cc.setAttribute('aria-hidden', 'true');
+    cc.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:200';
+    document.body.appendChild(cc); cctx = cc.getContext('2d');
+    const fit = () => { cc.width = innerWidth; cc.height = innerHeight; }; fit(); addEventListener('resize', fit);
+  };
+  const confetti = (x, y, n = 70) => {
+    if (reduce) return; ensureCanvas();
+    const cols = ['#ff5b24', '#ffd23f', '#3ddc84', '#7aa7ff', '#111111', '#ff8fb1'];
+    for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, s = 3 + Math.random() * 7; bits.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 4, g: .22, r: Math.random() * 6, vr: (Math.random() - .5) * .4, w: 5 + Math.random() * 6, h: 3 + Math.random() * 4, c: cols[i % cols.length], life: 90 + Math.random() * 50 }); }
+    if (!crun) { crun = true; requestAnimationFrame(step); }
+  };
+  const step = () => {
+    cctx.clearRect(0, 0, cc.width, cc.height);
+    bits = bits.filter((b) => b.life-- > 0);
+    bits.forEach((b) => { b.vy += b.g; b.vx *= .99; b.x += b.vx; b.y += b.vy; b.r += b.vr; cctx.save(); cctx.translate(b.x, b.y); cctx.rotate(b.r); cctx.globalAlpha = Math.min(1, b.life / 30); cctx.fillStyle = b.c; cctx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h); cctx.restore(); });
+    if (bits.length) requestAnimationFrame(step); else { crun = false; cctx.clearRect(0, 0, cc.width, cc.height); }
+  };
+  $$('[data-confetti]').forEach((el) => el.addEventListener('click', (e) => confetti(e.clientX || innerWidth / 2, e.clientY || innerHeight / 2)));
+
+  /* ---------- flip cards (touch / keyboard) ---------- */
+  $$('.flip').forEach((f) => {
+    f.addEventListener('click', () => { const on = f.classList.toggle('is-flipped'); f.setAttribute('aria-pressed', on); });
+  });
+
+  /* ---------- game: catch the leads ---------- */
+  const game = $('#leadGame');
+  if (game) {
+    const arena = $('.lg-arena', game), startBtn = $('[data-lg-start]', game), sc = $('[data-lg-score]', game), tm = $('[data-lg-time]', game), best = $('[data-lg-best]', game), msg = $('[data-lg-msg]', game);
+    const KEY = 'ar_leadgame_best'; let bestV = 0; try { bestV = +localStorage.getItem(KEY) || 0; } catch (e) {}
+    best.textContent = bestV;
+    const GOOD = ['🏠', '📞', '💬', '📧', '🔑', '📅'], BAD = ['🐞', '🔥'];
+    let score = 0, left = 30, timer = 0, spawn = 0, running = false;
+    const end = () => {
+      running = false; clearInterval(timer); clearTimeout(spawn); $$('.lg-bub', arena).forEach((b) => b.remove());
+      startBtn.disabled = false; startBtn.textContent = 'Play again';
+      if (score > bestV) { bestV = score; best.textContent = bestV; try { localStorage.setItem(KEY, bestV); } catch (e) {} }
+      const r = arena.getBoundingClientRect(); confetti(r.left + r.width / 2, r.top + r.height / 3, score > 15 ? 120 : 60);
+      msg.innerHTML = score > 15 ? `🏆 ${score} leads caught. Imagine that follow-up speed on your real pipeline. <a href="${game.dataset.cta}">Start a $100 trial</a>` : `You caught ${score}. Try again, or <a href="${game.dataset.cta}">let me catch the real ones</a>.`;
+    };
+    const drop = () => {
+      if (!running) return;
+      const bad = Math.random() < .22, b = document.createElement('button'); b.type = 'button';
+      b.className = 'lg-bub' + (bad ? ' bad' : ''); b.textContent = (bad ? BAD : GOOD)[Math.floor(Math.random() * (bad ? BAD : GOOD).length)];
+      b.setAttribute('aria-label', bad ? 'Bug, avoid' : 'Lead, catch');
+      b.style.left = (4 + Math.random() * 84) + '%'; b.style.animationDuration = (2.6 + Math.random() * 2.2) + 's';
+      b.addEventListener('animationend', () => b.remove());
+      b.addEventListener('pointerdown', (e) => {
+        e.preventDefault(); if (!running) return;
+        score += bad ? -2 : 1; if (score < 0) score = 0; sc.textContent = score;
+        const r = b.getBoundingClientRect(); confetti(r.left + r.width / 2, r.top + r.height / 2, bad ? 8 : 16);
+        b.classList.add('hit'); setTimeout(() => b.remove(), 160);
+      });
+      arena.appendChild(b);
+      spawn = setTimeout(drop, 330 + Math.random() * 420);
+    };
+    startBtn.addEventListener('click', () => {
+      score = 0; left = 30; sc.textContent = 0; tm.textContent = left; msg.textContent = 'Catch 🏠 📞 💬 📧, avoid 🐞 🔥'; running = true; startBtn.disabled = true; startBtn.textContent = 'Go!';
+      timer = setInterval(() => { left--; tm.textContent = left; if (left <= 0) end(); }, 1000); drop();
+    });
+  }
+})();

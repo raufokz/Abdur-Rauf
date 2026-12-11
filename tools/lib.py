@@ -136,6 +136,7 @@ def head(path, depth, title, desc, jsonld="", robots="index, follow, max-snippet
 <link rel="stylesheet" href="{P}css/studio.css" />
 <link rel="stylesheet" href="{P}css/pages.css" />
 <link rel="stylesheet" href="{P}css/rt.css" />
+<link rel="stylesheet" href="{P}css/fx.css" />
 <script>document.documentElement.classList.add("js");</script>
 {extra}
 {jsonld}
@@ -226,6 +227,7 @@ def shell(path, depth, active, title, desc, main, jsonld="", **kw):
 </main>
 {footer_html(depth)}
 <script src="{P}js/ui.js" defer></script>
+<script src="{P}js/fx.js" defer></script>
 {scripts}
 </body>
 </html>
@@ -242,7 +244,7 @@ def crumbs(items):
     return f'<nav class="crumbs" aria-label="Breadcrumb"><ol>{"".join(lis)}</ol></nav>'
 
 def aurora():
-    return '<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>'
+    return '<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div><canvas class="fx-particles" data-particles aria-hidden="true"></canvas>'
 
 def lead_form(fid, depth, service="", compact=False, heading="Get a free quote", sub="Tell me what you need, I reply within one business day.", subject="Website enquiry", button="Send my request →"):
     P = pre(depth)
