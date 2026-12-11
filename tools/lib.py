@@ -59,7 +59,7 @@ SERVICE_OPTIONS = [
     "Realtor website design & management", "MLS & listing management", "CRM setup & lead follow-up",
     "Facebook Marketplace marketing", "AI property listing videos", "Buyer & seller lead generation",
     "Real estate landing pages", "SEO / AEO / GEO audit", "Cold email outreach", "Social media marketing",
-    "Remote ISA / inside sales", "Web or app development (Laravel, React, WordPress)",
+    "Remote ISA / inside sales", "Admin, data entry & database support", "Automation, email & SMS workflows", "Digital marketing & Meta Ads", "Team operations, hiring & onboarding", "Web or app development (Laravel, React, WordPress)",
     "1-month $100 starter trial", "Free website audit", "Job / hiring enquiry", "Something else",
 ]
 SVC_LABEL = {
@@ -69,6 +69,8 @@ SVC_LABEL = {
     "real-estate-landing-pages": SERVICE_OPTIONS[6], "real-estate-seo-audit": SERVICE_OPTIONS[7],
     "real-estate-cold-email-outreach": SERVICE_OPTIONS[8], "real-estate-social-media-marketing": SERVICE_OPTIONS[9],
     "real-estate-isa-inside-sales": SERVICE_OPTIONS[10],
+    "real-estate-admin-data-entry-support": SERVICE_OPTIONS[11], "real-estate-automation-workflows": SERVICE_OPTIONS[12],
+    "real-estate-digital-marketing-meta-ads": SERVICE_OPTIONS[13], "real-estate-team-operations-hiring-support": SERVICE_OPTIONS[14],
 }
 
 # ------------------------------------------------------------------ JSON-LD helpers
@@ -114,6 +116,7 @@ def head(path, depth, title, desc, jsonld="", robots="index, follow, max-snippet
 <meta name="robots" content="{robots}" />
 <meta name="theme-color" content="#fbfaf7" />
 <link rel="canonical" href="{u}" />
+<link rel="sitemap" type="application/xml" href="{BASE}sitemap.xml" />
 <meta property="og:type" content="{og_type}" />
 <meta property="og:site_name" content="Abdur Rauf" />
 <meta property="og:locale" content="en_US" />
@@ -158,7 +161,7 @@ def nav_html(depth, active):
     parts += [link(*i) for i in items[1:]]
     pill = "".join(parts)
     mob = [("Home", P + "index.html"), ("Services", P + "services/"), ("Projects", P + "projects/"), ("For Realtors", P + "for-realtors.html"),
-           ("Blog", P + "blog/"), ("About", P + "about.html"), ("Pricing", P + "pricing.html"), ("Contact", P + "contact.html")]
+           ("Blog", P + "blog/"), ("About", P + "about.html"), ("Pricing", P + "pricing.html"), ("Hire me", P + "hire-me.html"), ("Contact", P + "contact.html")]
     mobile = "".join(f'<a href="{h}">{t}</a>' for t, h in mob)
     mobile += '<div class="m-sub">' + "".join(f'<a href="{P}services/{s["slug"]}.html">{esc(s["name"])}</a>' for s in SERVICES[:6]) + '</div>'
     mobile += f'<a class="btn btn-accent btn-lg" style="font-size:18px;justify-content:center" href="{P}free-realtor-website-audit.html">Free realtor audit →</a>'
@@ -166,7 +169,7 @@ def nav_html(depth, active):
 <div class="progress" id="progress" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
 <header class="nav" id="nav">
-  <a class="nav-logo" href="{P}index.html" aria-label="Abdur Rauf, home"><span class="logo-mark">AR</span></a>
+  <a class="nav-logo" href="{P}index.html" aria-label="Abdur Rauf, home"><span class="logo-mark"><img src="{P}assets/images/my-images/avatar-cartoon-96.webp" alt="" width="48" height="48"></span></a>
   <nav class="nav-pill" aria-label="Primary">{pill}</nav>
   <a class="mail-pill" href="{P}free-realtor-website-audit.html" data-track="click_nav_audit"><span class="mail-text">Free realtor audit</span><span class="mail-btn">Start →</span></a>
   <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu"><span></span><span></span></button>
@@ -175,12 +178,12 @@ def nav_html(depth, active):
 
 def footer_html(depth):
     P = pre(depth)
-    svc = "".join(f'<a href="{P}services/{s["slug"]}.html">{esc(s["name"])}</a>' for s in SERVICES[:7])
+    svc = "".join(f'<a href="{P}services/{s["slug"]}.html">{esc(s["name"])}</a>' for s in SERVICES)
     comp = "".join(f'<a href="{P}{h}">{t}</a>' for t, h in [
         ("About", "about.html"), ("Projects", "projects/"), ("Case studies", "case-studies/"), ("Pricing", "pricing.html"),
         ("Hire me / open roles", "hire-me.html"), ("CV", "cv.html"), ("Contact", "contact.html"), ("Sitemap", "sitemap.html")])
     res = "".join(f'<a href="{P}{h}">{t}</a>' for t, h in [
-        ("Free realtor website audit", "free-realtor-website-audit.html"), ("Realtor website demo", "realtor-website-demo.html"),
+        ("Free realtor website audit", "free-realtor-website-audit.html"), ("Free Realtor profile", "for/free-realtor-profile.html"), ("Realtor website demo", "realtor-website-demo.html"),
         ("For Houston Realtors", "for/houston-realtors.html"), ("For teams & brokerages", "for/real-estate-teams-brokerages.html"),
         ("For investors & wholesalers", "for/real-estate-investors-wholesalers.html"), ("For new agents", "for/new-realtors-solo-agents.html"),
         ("Real estate SEO checklist", "blog/real-estate-seo-checklist.html"), ("GEO & AEO for Realtors", "blog/geo-aeo-for-realtors.html")])
@@ -188,7 +191,7 @@ def footer_html(depth):
   <div class="sf-inner">
     <div class="sf-top">
       <div class="sf-brand">
-        <a class="nav-logo" href="{P}index.html" aria-label="Abdur Rauf, home"><span class="logo-mark">AR</span></a>
+        <a class="nav-logo" href="{P}index.html" aria-label="Abdur Rauf, home"><span class="logo-mark"><img src="{P}assets/images/my-images/avatar-cartoon-96.webp" alt="" width="48" height="48"></span></a>
         <p>Real estate support &amp; marketing for U.S. Realtors, plus full stack development — delivered remotely from Rawalpindi, Pakistan.</p>
         <form class="sf-news" data-news action="{FORM}" method="POST" aria-label="Request a free audit">
           <input type="hidden" name="_subject" value="Footer: free audit request" />

@@ -73,3 +73,14 @@
 .form small { color: #77736b; font-weight: 400; }
 .form input[type=checkbox] { padding: 0; accent-color: var(--accent); }
 .more-wrap { gap: 12px; flex-wrap: wrap; }
+
+.logo-mark { overflow: hidden; padding: 0; background: #fbe9d8; }
+.logo-mark img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hero-avatar { position: absolute; z-index: 3; width: clamp(92px, 11vw, 150px); right: 3%; bottom: 8%; border-radius: 50%; border: 2px solid var(--ink); box-shadow: 0 6px 0 var(--ink); background: #fbe9d8; animation: floaty 5s ease-in-out infinite; }
+@keyframes floaty { 50% { transform: translateY(-10px) rotate(2deg); } }
+@media (prefers-reduced-motion: reduce) { .hero-avatar { animation: none; } }
+.hp-tasks { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; list-style: none; padding: 0; margin: 28px 0 0; }
+.hp-tasks li { background: #fff; border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 14px; font-size: 15px; font-weight: 500; }
+.hp-tasks a { color: var(--ink); text-decoration: none; display: block; }
+.hp-tasks li:hover { border-color: var(--ink); }
+.hp-tasks li::before { content: "✓ "; color: var(--accent); font-weight: 700; }

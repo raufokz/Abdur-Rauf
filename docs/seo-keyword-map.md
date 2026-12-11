@@ -19,6 +19,12 @@ past 12 months, category *Real Estate*) and in Search Console once impressions a
 | `services/real-estate-cold-email-outreach.html` | real estate cold email | wholesaler cold email |
 | `services/real-estate-social-media-marketing.html` | real estate social media marketing | realtor Instagram content |
 | `services/real-estate-isa-inside-sales.html` | real estate ISA | inside sales agent, appointment setting |
+| `services/real-estate-admin-data-entry-support.html` | real estate virtual assistant data entry | realtor admin assistant, database cleanup |
+| `services/real-estate-automation-workflows.html` | real estate automation | GoHighLevel realtor, speed to lead automation |
+| `services/real-estate-digital-marketing-meta-ads.html` | real estate Facebook ads | Meta ads for realtors, listing ads |
+| `services/real-estate-team-operations-hiring-support.html` | real estate team operations | hire real estate assistant, onboarding SOPs |
+| `for/free-realtor-profile.html` | free realtor profile | Domestic Real Estate, free listing promotion |
+| `hire-me.html` | remote real estate virtual assistant for hire | PHP developer Rawalpindi, Islamabad jobs |
 | `for/houston-realtors.html` | Houston realtor virtual assistant | Katy, Sugar Land, Cypress realtor website |
 | `for/real-estate-teams-brokerages.html` | real estate team operations support | brokerage ISA |
 | `for/real-estate-investors-wholesalers.html` | wholesaler cold email / lead generation | investor outreach |
