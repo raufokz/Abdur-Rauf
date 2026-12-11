@@ -239,7 +239,7 @@ def for_realtors():
 <a class="fcard reveal" href="for/new-realtors-solo-agents.html"><span class="ico">🌱</span><h3>New &amp; solo agents</h3><p>An affordable first system: site, CRM, content and follow-up.</p><span class="go">Open →</span></a></div></section>
 <section class="band"><div class="band-h"><span class="kicker">How it works</span><h2>Simple, written, low-risk.</h2></div><div class="process-row">{''.join(f'<div class="pstep reveal"><h3>{esc(a)}</h3><p>{esc(b)}</p></div>' for a, b in steps)}</div>
 <div class="proof" style="margin-top:34px"><div><b>Houston, TX</b><span>HomeSmart Realtor supported</span></div><div><b>$100</b><span>one-month starter trial</span></div><div><b>US hours</b><span>overlap from Pakistan</span></div><div><b>No lock-in</b><span>cancel any month</span></div></div></section>
-<section class="band tight"><div class="contact-split"><div><span class="kicker">See it live</span><h2 {H2}>Reference &amp; demo</h2><div class="contact-info">
+<section class="band tight"><div class="contact-split"><div><span class="kicker">See it live</span><h2 {H2}>Reference &amp; demo</h2><a class="shot-fig reveal" href="{VERONICA}" target="_blank" rel="noopener"><img src="assets/images/projects/shots/veronica-medellin.webp" alt="Homepage of veronicasellshouston.com — bilingual Houston Realtor with HomeSmart" width="790" height="562" loading="lazy"><figcaption><b>Live client site</b> · veronicasellshouston.com — Houston Realtor website I support ↗</figcaption></a><div class="contact-info">
 <a class="cinfo" href="{VERONICA}" target="_blank" rel="noopener"><span class="i">🏠</span><div><b>veronicasellshouston.com</b><span>Houston Realtor site I support</span></div></a>
 <a class="cinfo" href="realtor-website-demo.html"><span class="i">🧪</span><div><b>Interactive website demo</b><span>Try search, favorites &amp; calculator</span></div></a>
 <a class="cinfo" href="case-studies/domestic-real-estate.html"><span class="ico i">📖</span><div><b>Domestic Real Estate case study</b><span>Marketplace + lead-selling emails</span></div></a></div></div>
@@ -302,7 +302,7 @@ def niche(n):
 <div class="band tight"><div class="layout"><div>
 <div class="qa"><b class="qa-h">Quick answer</b><p>{esc(n['qa'])}</p></div>
 <p class="updated">Updated {TODAY_HUMAN} · by Abdur Rauf</p>
-<h2 {H2}>What I can take off your plate</h2><div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr))">{cards}</div>
+{(f'''<a class="shot-fig reveal" href="{VERONICA}" target="_blank" rel="noopener"><img src="{P}assets/images/projects/shots/veronica-medellin.webp" alt="Homepage of veronicasellshouston.com — bilingual Houston Realtor with HomeSmart" width="790" height="562" loading="lazy"><figcaption><b>Live client site</b> · veronicasellshouston.com — Houston Realtor website I support ↗</figcaption></a>''' if n['slug'] == 'houston-realtors' else '')}<h2 {H2}>What I can take off your plate</h2><div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr))">{cards}</div>
 <h2 {H2.replace('margin:0 0 20px','margin:56px 0 20px')}>Most relevant services</h2>{svc_cards(n['svc'], 1)}
 <h2 {H2.replace('margin:0 0 20px','margin:56px 0 20px')}>Questions</h2>{faq_html(n['faqs'])}
 <p class="note" style="margin-top:22px">{esc(COMMON_NOTE)}</p>
