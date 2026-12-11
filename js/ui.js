@@ -1,5 +1,5 @@
 /* =========================================================
-   Abdur Rauf — shared UI (every page)
+   Abdur Rauf, shared UI (every page)
    Progressive enhancement only: all content is in the HTML.
    ========================================================= */
 (() => {
@@ -260,7 +260,7 @@
       const res = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
       if (!res.ok) throw new Error();
       f.reset(); showToast('Subscribed ✓'); track('generate_lead', { form_id: 'newsletter', page: location.pathname });
-    } catch { showToast('Could not subscribe — email me instead'); }
+    } catch { showToast('Could not subscribe, email me instead'); }
   }));
 
   /* ---------- analytics: outbound contact clicks ---------- */

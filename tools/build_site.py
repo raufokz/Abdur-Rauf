@@ -89,7 +89,7 @@ ICON_IMG = ('<svg class="ico-mtn" viewBox="0 0 48 48" width="22" height="22" fil
 def project_list():
     ps = load("projects")
     extra = [
-        dict(name="Veronica Medellin — HomeSmart Houston", cat="Realtor website · Houston, TX", t=["realestate"], img="assets/images/projects/shots/veronica-medellin.webp", shot_alt="Homepage of veronicasellshouston.com: bilingual Realtor, HomeSmart, Houston",
+        dict(name="Veronica Medellin, HomeSmart Houston", cat="Realtor website · Houston, TX", t=["realestate"], img="assets/images/projects/shots/veronica-medellin.webp", shot_alt="Homepage of veronicasellshouston.com: bilingual Realtor, HomeSmart, Houston",
              link=VERONICA, tech=["Realtor website", "Listing promotion", "AI videos"],
              desc="Ongoing website development and improvements, listing promotion and AI-assisted property videos for Houston Realtor Veronica Medellin."),
         dict(name="Domestic Real Estate", cat="Real estate marketplace · USA", t=["realestate"], img="assets/images/projects/domestic-real-estate-logo.webp", logo=True,
@@ -101,7 +101,7 @@ def project_list():
             p["t"] = p["t"] + ["fun"]; p["fun"] = True
     return extra + ps
 
-FEATURED = ["Veronica Medellin — HomeSmart Houston", "Domestic Real Estate", "OmniReferral", "iProply", "LeadVault", "DealsDown", "Relowcaters", "Leadiums", "TenantFlow", "PakFix.pk", "Aesyrix", "MRLink"]
+FEATURED = ["Veronica Medellin, HomeSmart Houston", "Domestic Real Estate", "OmniReferral", "iProply", "LeadVault", "DealsDown", "Relowcaters", "Leadiums", "TenantFlow", "PakFix.pk", "Aesyrix", "MRLink"]
 
 def project_card(p, depth, slide=False):
     P = pre(depth)
@@ -116,7 +116,7 @@ def project_card(p, depth, slide=False):
     rel = ' target="_blank" rel="noopener"' if ext else ""
     return f"""<a class="{cls}" href="{href}"{rel} data-tags="{' '.join(p['t'])}" data-text="{esc(text)}">
   {'<span class="badge-case">Case study</span>' if p.get('caseStudy') else ''}{('<span class="fun-badge">' + ICON_IMG + ' Game / fun</span>') if p.get('fun') else ''}
-  <div class="{media}"><img src="{P}{p['img']}" alt="{esc(p.get('shot_alt') or (p['name'] + ' — ' + p['cat']))}" loading="lazy" decoding="async" width="640" height="400"></div>
+  <div class="{media}"><img src="{P}{p['img']}" alt="{esc(p.get('shot_alt') or (p['name'] + ', ' + p['cat']))}" loading="lazy" decoding="async" width="640" height="400"></div>
   <div class="card-body"><div class="card-top"><span class="card-cat">{esc(p['cat'])}</span><span class="card-arrow">{arrow}</span></div>
   <h3>{esc(p['name'])}</h3><p>{esc(p['desc'])}</p><div class="chips">{chips}</div></div></a>"""
 
@@ -125,9 +125,9 @@ def home_slider_html(depth=0):
     cards = "\n".join(project_card(ps[n], depth, slide=True) for n in FEATURED if n in ps)
     total = len(ps)
     cards += f"""
-<a class="card slide" href="{pre(depth)}projects/" style="background:var(--ink);color:#fff;justify-content:center;border-color:var(--ink)"><div class="card-body" style="justify-content:center;text-align:center;align-items:center;gap:14px"><span class="card-cat" style="color:#b5b1a8">Full portfolio</span><h3 style="font-size:34px">Show all {total} projects</h3><p style="color:#b5b1a8">Filter by real estate, Laravel, WordPress, React and more — with search.</p><span class="btn btn-accent">Open projects page →</span></div></a>"""
+<a class="card slide" href="{pre(depth)}projects/" style="background:var(--ink);color:#fff;justify-content:center;border-color:var(--ink)"><div class="card-body" style="justify-content:center;text-align:center;align-items:center;gap:14px"><span class="card-cat" style="color:#b5b1a8">Full portfolio</span><h3 style="font-size:34px">Show all {total} projects</h3><p style="color:#b5b1a8">Filter by real estate, Laravel, WordPress, React and more, with search.</p><span class="btn btn-accent">Open projects page →</span></div></a>"""
     return f"""<div class="slider" data-slider>
-  <div class="slider-track" tabindex="0" role="region" aria-label="Featured projects slider — use arrow keys to scroll">
+  <div class="slider-track" tabindex="0" role="region" aria-label="Featured projects slider, use arrow keys to scroll">
 {cards}
   </div>
   <div class="slider-bar">
@@ -147,7 +147,7 @@ def build_projects():
     fb = "".join(f'<button class="filter{" is-on" if k == "all" else ""}" type="button" data-filter="{k}">{ICON_IMG if k == "fun" else ""}{t} <sup>{n}</sup></button>' for k, t, n in filters)
     cards = "\n".join(project_card(p, 1) for p in ps)
     path = "projects/index.html"; u = url_of(path)
-    title = "Projects & Portfolio — Real Estate Websites, Lead Platforms & Web Apps | Abdur Rauf"
+    title = "Projects & Portfolio | Real Estate Websites, Lead Platforms & Web Apps | Abdur Rauf"
     desc = f"All {len(ps)} projects by Abdur Rauf: Realtor websites, real estate lead platforms, Laravel and PHP apps, WordPress sites and React or Angular tools. Filter and search."
     jl = ld(ld_webpage(u, title, desc, "CollectionPage"),
             ld_breadcrumb([("Home", BASE), ("Projects", u)]),
@@ -172,7 +172,7 @@ def build_projects():
 {cards}
   </div>
   <div class="empty" data-empty>No projects match that search. Try another keyword or <a href="{P}contact.html">tell me what you need built</a>.</div>
-  {cta_band("Need something like this built?", "Send a short brief — I'll tell you honestly whether I'm the right fit and what it would take.", 1)}
+  {cta_band("Need something like this built?", "Send a short brief, I'll tell you honestly whether I'm the right fit and what it would take.", 1)}
 </section>"""
     write(path, shell(path, 1, "projects", title, desc, main, jl))
     reg(path, "Projects", "Main", "0.9", "weekly")
@@ -233,7 +233,7 @@ def build_service(s):
       {rel}
     </div>
     <aside class="side">
-      {lead_form('lead-' + s['slug'][:28], depth, svc_label, compact=True, heading='Get a free quote', sub='Describe your goal — I reply within one business day.', subject='Service enquiry: ' + s['name'])}
+      {lead_form('lead-' + s['slug'][:28], depth, svc_label, compact=True, heading='Get a free quote', sub='Describe your goal, I reply within one business day.', subject='Service enquiry: ' + s['name'])}
       <div class="side-card"><h3>On this page</h3><ul class="toc">{toc}</ul></div>
       <div class="side-card dark"><h3>$100 starter trial</h3><p>Try one month of support before committing. Scope agreed in writing first.</p><a class="btn btn-accent" href="{P}pricing.html#trial">See the trial →</a></div>
     </aside>
@@ -256,7 +256,7 @@ def build_services_index():
         ("website-maintenance-support", "Website maintenance & support", "Updates, backups, security, bug fixes and small improvements on an hourly or retainer basis."),
     ]
     lg = "".join(f'<a class="fcard reveal" href="{s}.html"><span class="num">{i+1:02d}</span><h3>{esc(t)}</h3><p>{esc(b)}</p><span class="go">Learn more →</span></a>' for i, (s, t, b) in enumerate(legacy))
-    title = "Services — Real Estate Support, Realtor Websites, CRM, SEO & Web Development | Abdur Rauf"
+    title = "Services | Real Estate Support, Realtor Websites, CRM, SEO & Web Development | Abdur Rauf"
     desc = "Services by Abdur Rauf: Realtor websites, MLS listing support, CRM follow-up, Facebook Marketplace, AI listing videos, lead generation, landing pages, SEO/AEO/GEO audits, cold email, social media, ISA support and web development."
     jl = ld(ld_webpage(u, title, desc, "CollectionPage"), ld_breadcrumb([("Home", BASE), ("Services", u)]),
             {"@type": "ItemList", "name": "Services", "itemListElement": [
@@ -267,7 +267,7 @@ def build_services_index():
   <div class="wrap"><div>
     <span class="kicker">Services</span>
     <h1>Real estate support &amp; marketing,<br><span class="soft">plus full stack development.</span></h1>
-    <p class="lede">{len(SERVICES)} services built for U.S. Realtors, brokerages and real estate teams — and eight development and operations services for everyone else. Delivered remotely, in overlap with U.S. business hours.</p>
+    <p class="lede">{len(SERVICES)} services built for U.S. Realtors, brokerages and real estate teams, and eight development and operations services for everyone else. Delivered remotely, in overlap with U.S. business hours.</p>
     <div class="hero-actions"><a class="btn btn-accent btn-lg shine" href="{P}contact.html">Get a free quote →</a><a class="btn btn-ghost btn-lg" href="{P}pricing.html">See pricing</a></div>
   </div></div>
 </section>
@@ -279,9 +279,9 @@ def build_services_index():
   <div class="band-h"><span class="kicker">Development &amp; operations</span><h2>Engineering for businesses of any kind.</h2></div>
   <div class="legacy-cards">{lg}</div>
   <div class="prose" style="margin-top:50px"><h2>How engagements work</h2>
-  <ul><li><strong>Starter trial</strong> — one month for $100 so you can judge the fit</li><li><strong>Fixed price</strong> for clearly scoped projects — you know the number before work starts</li><li><strong>Hourly</strong> for maintenance, support and open-ended tasks</li><li><strong>Monthly retainer</strong> for continuous development or operations cover</li></ul>
+  <ul><li><strong>Starter trial</strong>: one month for $100 so you can judge the fit</li><li><strong>Fixed price</strong> for clearly scoped projects, you know the number before work starts</li><li><strong>Hourly</strong> for maintenance, support and open-ended tasks</li><li><strong>Monthly retainer</strong> for continuous development or operations cover</li></ul>
   <p>See <a href="{P}pricing.html">pricing</a> for starting points.</p></div>
-  {cta_band("Not sure which one you need?", "Describe the problem in plain language and I will tell you what it actually requires — even if that is less than you expected.", 1)}
+  {cta_band("Not sure which one you need?", "Describe the problem in plain language and I will tell you what it actually requires, even if that is less than you expected.", 1)}
 </section>"""
     write(path, shell(path, 1, "services", title, desc, main, jl))
     reg(path, "Services", "Main", "0.9", "monthly")
@@ -322,18 +322,18 @@ def build_blog():
       <div class="post-grid">{rel_posts}</div>
     </div>
     <aside class="side">
-      {lead_form('lead-blog-' + p['slug'][:20], 1, label, compact=True, heading='Want this done for you?', sub='Tell me your goal — I reply within one business day.', subject='Blog enquiry: ' + p['h1'])}
+      {lead_form('lead-blog-' + p['slug'][:20], 1, label, compact=True, heading='Want this done for you?', sub='Tell me your goal, I reply within one business day.', subject='Blog enquiry: ' + p['h1'])}
       <div class="side-card"><h3>In this guide</h3><ul class="toc">{toc}</ul></div>
       <div class="side-card"><h3>Related services</h3><ul class="side-list">{''.join(f'<li><a href="{P}services/{s}.html">{esc(svc_name(s))}</a></li>' for s in p['svc'])}</ul></div>
     </aside>
   </div>
-  {cta_band("Get a free website & SEO review", "Send your site address and I'll reply with the first three fixes I'd make — no obligation.", 1, "Free website audit")}
+  {cta_band("Get a free website & SEO review", "Send your site address and I'll reply with the first three fixes I'd make, no obligation.", 1, "Free website audit")}
 </div>"""
         write(path, shell(path, 1, "blog", p["title"] + " | Abdur Rauf", p["desc"], main, jl, og_type="article"))
         reg(path, p["h1"], "Guides", "0.8", "monthly")
     # index
     path = "blog/index.html"; u = url_of(path)
-    title = "Real Estate Marketing Guides for Realtors — SEO, GEO, CRM & Outreach | Abdur Rauf"
+    title = "Real Estate Marketing Guides for Realtors | SEO, GEO, CRM & Outreach | Abdur Rauf"
     desc = "Practical guides for U.S. Realtors: real estate SEO, GEO and AEO, CRM follow-up cadences, Facebook Marketplace, cold email, virtual assistants and website features."
     first, rest = POSTS[0], POSTS[1:]
     card = lambda p, cls="": f'<a class="post reveal {cls}" href="{p["slug"]}.html"><span class="meta">{esc(p["tag"])} · {p["read"]} read</span><h3>{esc(p["h1"])}</h3><p>{esc(p["excerpt"])}</p><span class="go">Read guide →</span></a>'
@@ -345,7 +345,7 @@ def build_blog():
   <div class="wrap"><div>
     <span class="kicker">Guides · {len(POSTS)} articles</span>
     <h1>Marketing guides<br><span class="soft">for U.S. Realtors.</span></h1>
-    <p class="lede">Plain-English guides on real estate SEO, AI-search visibility (GEO and AEO), CRM follow-up, outreach and website design — written from hands-on work with U.S. agents.</p>
+    <p class="lede">Plain-English guides on real estate SEO, AI-search visibility (GEO and AEO), CRM follow-up, outreach and website design, written from hands-on work with U.S. agents.</p>
   </div></div>
 </section>
 <section class="band tight"><div class="post-grid">{card(first, 'feat')}{''.join(card(p) for p in rest)}</div>
@@ -356,10 +356,10 @@ def build_blog():
 # ------------------------------------------------------------------ case studies index + legacy pages
 def build_case_index():
     path = "case-studies/index.html"; u = url_of(path); P = pre(1)
-    cs = [("domestic-real-estate", "Domestic Real Estate", "Real estate marketplace", "A United States real estate marketplace built around listings, search and filtering, and separate journeys for buyers, sellers and investors — with lead capture wired into the follow-up workflow.", "https://domesticrealestate.us/", "assets/images/projects/domestic-real-estate-logo.webp"),
+    cs = [("domestic-real-estate", "Domestic Real Estate", "Real estate marketplace", "A United States real estate marketplace built around listings, search and filtering, and separate journeys for buyers, sellers and investors, with lead capture wired into the follow-up workflow.", "https://domesticrealestate.us/", "assets/images/projects/domestic-real-estate-logo.webp"),
           ("omnireferral", "OmniReferral", "Laravel · Real estate leads", "Real estate buyer and seller lead engine with a four-step intake flow, ZIP-based routing and agent dashboard delivery.", "https://omnireferral.us", "assets/images/projects/omnireferral.webp"),
           ("iproply", "iProply", "Property marketplace", "Consumer property search platform with location, type, status and price filtering, listings and an agent directory. Built in core PHP.", "https://iproply.com", "assets/images/projects/iproply.webp")]
-    title = "Case Studies — Real Estate & Laravel Projects | Abdur Rauf"
+    title = "Case Studies | Real Estate & Laravel Projects | Abdur Rauf"
     desc = "Case studies of projects by Abdur Rauf: a US real estate marketplace, a Laravel referral platform and a property search engine. Problem, build and stack."
     cards = "".join(f'<a class="case reveal" href="{s}.html"><div class="case-img"><img src="{P}{img}" alt="{esc(n)} case study" loading="lazy"></div><div class="case-body"><span class="card-cat">{esc(k)}</span><h3>{esc(n)}</h3><p>{esc(b)}</p><span class="case-go">Read case study →</span></div></a>' for s, n, k, b, l, img in cs)
     jl = ld(ld_webpage(u, title, desc, "CollectionPage"), ld_breadcrumb([("Home", BASE), ("Case studies", u)]),
@@ -367,10 +367,10 @@ def build_case_index():
     main = f"""{crumbs([("Home", P + "index.html"), ("Case studies", "")])}
 <section class="page-hero solo">{aurora()}
   <div class="wrap"><div><span class="kicker">Case studies</span><h1>The reasoning<br><span class="soft">behind the builds.</span></h1>
-  <p class="lede">Longer write-ups of projects where the interesting part was the problem, not the pixels — business context, what I actually built and the technology behind it.</p></div></div>
+  <p class="lede">Longer write-ups of projects where the interesting part was the problem, not the pixels, business context, what I actually built and the technology behind it.</p></div></div>
 </section>
 <section class="band tight"><div class="cases">{cards}</div>
-<p class="re-note" style="margin-top:30px;color:var(--muted)">Shorter entries — client sites, internal tools and personal builds — are on the <a href="{P}projects/" style="color:var(--ink)">projects page</a>.</p>
+<p class="re-note" style="margin-top:30px;color:var(--muted)">Shorter entries, client sites, internal tools and personal builds, are on the <a href="{P}projects/" style="color:var(--ink)">projects page</a>.</p>
 {cta_band("Have a project with a similar shape?", "Send me the details and I will tell you honestly whether I am the right person for it.", 1)}</section>"""
     write(path, shell(path, 1, "projects", title, desc, main, jl))
     reg(path, "Case studies", "Main", "0.8", "monthly")

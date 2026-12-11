@@ -8,7 +8,7 @@ pages before they can earn impressions, and a brand-new URL can take days to wee
 2. **URL Inspection** → paste the key URLs → *Request indexing*: home, `for-realtors.html`, `pricing.html`,
    `hire-me.html`, each `services/*.html`, `for/free-realtor-profile.html`, the blog posts.
 3. Check **Pages** report for "Discovered – not indexed" or "Crawled – not indexed" and note the reasons.
-4. Add the site to **Bing Webmaster Tools** (import from Search Console) — Bing also feeds ChatGPT search and Copilot.
+4. Add the site to **Bing Webmaster Tools** (import from Search Console), Bing also feeds ChatGPT search and Copilot.
 
 ## 2. The GitHub Pages subpath limitation
 The site lives at `raufokz.github.io/Abdur-Rauf/` (a *project* site). Crawlers only read `robots.txt` and

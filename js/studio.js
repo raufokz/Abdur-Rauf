@@ -1,5 +1,5 @@
 /* =========================================================
-   Abdur Rauf — Studio portfolio interactions
+   Abdur Rauf, Studio portfolio interactions
    ========================================================= */
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
@@ -182,11 +182,11 @@
   /* ---------- process tabs ---------- */
   const steps = $$('.step'), panes = $$('.pane');
   const titles = [
-    ['inbox — new client brief', '5 new requests'],
-    ['plan.md — scope & quote', '3 / 5 done'],
+    ['inbox, new client brief', '5 new requests'],
+    ['plan.md, scope & quote', '3 / 5 done'],
     ['LeadController.php', 'Laravel 11'],
-    ['terminal — deploy', 'live ✓'],
-    ['monitor — after launch', 'all green'],
+    ['terminal, deploy', 'live ✓'],
+    ['monitor, after launch', 'all green'],
   ];
   let stepIdx = 0, autoT;
   const setStep = (i, user) => {
@@ -299,7 +299,7 @@
       form.reset(); formMsg.textContent = 'Thanks! I’ll reply within one business day.';
       if (window.gtag) gtag('event', 'generate_lead', { form_id: 'home_contact' });
     } catch {
-      formMsg.style.color = '#ff8a5c'; formMsg.textContent = 'Couldn’t send — please email rauforakzai10@gmail.com or WhatsApp +92 370 1913453.';
+      formMsg.style.color = '#ff8a5c'; formMsg.textContent = 'Couldn’t send, please email rauforakzai10@gmail.com or WhatsApp +92 370 1913453.';
     } finally { btn.disabled = false; }
   });
 })();
