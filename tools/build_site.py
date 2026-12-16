@@ -99,9 +99,10 @@ def project_list():
     for p in ps:
         if p["name"] in FUN_PROJECTS:
             p["t"] = p["t"] + ["fun"]; p["fun"] = True
-    return extra + ps
+    hidden = {"Domestic Real Estate", "OmniReferral", "iProply"}
+    return [p for p in extra + ps if p["name"] not in hidden]
 
-FEATURED = ["Veronica Medellin, HomeSmart Houston", "Domestic Real Estate", "OmniReferral", "iProply", "LeadVault", "DealsDown", "Relowcaters", "Leadiums", "TenantFlow", "PakFix.pk", "Aesyrix", "MRLink"]
+FEATURED = ["Veronica Medellin, HomeSmart Houston", "LeadVault", "DealsDown", "Relowcaters", "Leadiums", "TenantFlow", "PakFix.pk", "Aesyrix", "MRLink"]
 
 def project_card(p, depth, slide=False):
     P = pre(depth)
@@ -356,18 +357,16 @@ def build_blog():
 # ------------------------------------------------------------------ case studies index + legacy pages
 def build_case_index():
     path = "case-studies/index.html"; u = url_of(path); P = pre(1)
-    cs = [("domestic-real-estate", "Domestic Real Estate", "Real estate marketplace", "A United States real estate marketplace built around listings, search and filtering, and separate journeys for buyers, sellers and investors, with lead capture wired into the follow-up workflow.", "https://domesticrealestate.us/", "assets/images/projects/domestic-real-estate-logo.webp"),
-          ("omnireferral", "OmniReferral", "Laravel · Real estate leads", "Real estate buyer and seller lead engine with a four-step intake flow, ZIP-based routing and agent dashboard delivery.", "https://omnireferral.us", "assets/images/projects/omnireferral.webp"),
-          ("iproply", "iProply", "Property marketplace", "Consumer property search platform with location, type, status and price filtering, listings and an agent directory. Built in core PHP.", "https://iproply.com", "assets/images/projects/iproply.webp")]
+    cs = []  # Case studies are temporarily hidden from the portfolio.
     title = "Case Studies | Real Estate & Laravel Projects | Abdur Rauf"
-    desc = "Case studies of projects by Abdur Rauf: a US real estate marketplace, a Laravel referral platform and a property search engine. Problem, build and stack."
+    desc = "Explore projects and development work by Abdur Rauf."
     cards = "".join(f'<a class="case reveal" href="{s}.html"><div class="case-img"><img src="{P}{img}" alt="{esc(n)} case study" loading="lazy"></div><div class="case-body"><span class="card-cat">{esc(k)}</span><h3>{esc(n)}</h3><p>{esc(b)}</p><span class="case-go">Read case study →</span></div></a>' for s, n, k, b, l, img in cs)
     jl = ld(ld_webpage(u, title, desc, "CollectionPage"), ld_breadcrumb([("Home", BASE), ("Case studies", u)]),
             {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": c[1], "url": BASE + f"case-studies/{c[0]}.html"} for i, c in enumerate(cs)]})
     main = f"""{crumbs([("Home", P + "index.html"), ("Case studies", "")])}
 <section class="page-hero solo">{aurora()}
   <div class="wrap"><div><span class="kicker">Case studies</span><h1>The reasoning<br><span class="soft">behind the builds.</span></h1>
-  <p class="lede">Longer write-ups of projects where the interesting part was the problem, not the pixels, business context, what I actually built and the technology behind it.</p></div></div>
+  <p class="lede">Case studies are currently being updated. Explore the projects page for more work.</p></div></div>
 </section>
 <section class="band tight"><div class="cases">{cards}</div>
 <p class="re-note" style="margin-top:30px;color:var(--muted)">Shorter entries, client sites, internal tools and personal builds, are on the <a href="{P}projects/" style="color:var(--ink)">projects page</a>.</p>
